@@ -1,7 +1,7 @@
 {
   "source": "https://informai.vercel.app",
   "generated": "2026-12-05",
-  "count": 18,
+  "count": 38,
   "records": [
     {
       "slug": "failed-to-push-some-refs-rejected-fetch-first",
@@ -10,6 +10,9 @@
       "query_title": "error: failed to push some refs ! [rejected] main -> main (fetch first)",
       "direct_answer": "The remote branch contains commits your local repository has never fetched, so git refuses a push that would discard them (exit code 1). Run `git pull --rebase` (or `git pull --no-rebase`), resolve conflicts, then push again. Force-pushing also succeeds but deletes the other commits from the remote branch.",
       "last_verified": "2026-12-05",
+      "verification_method": "reproduced",
+      "reported_since": "2013-03",
+      "status": "workaround_verified",
       "scope": {
         "target": "git push to a branch updated by someone else",
         "versions": "Reproduced on git 2.50.1 (Apple Git-155)",
@@ -100,10 +103,12 @@
         "fix": "`git pull --rebase origin main`, resolve conflicts, then `git push`."
       },
       "related_slugs": [
-        "fatal-need-to-specify-how-to-reconcile-divergent-branches"
+        "fatal-need-to-specify-how-to-reconcile-divergent-branches",
+        "github-desktop-3-6-10-fetch-pull-slow-windows"
       ],
       "url": "https://informai.vercel.app/failed-to-push-some-refs-rejected-fetch-first/",
-      "markdown_url": "https://informai.vercel.app/failed-to-push-some-refs-rejected-fetch-first.md"
+      "markdown_url": "https://informai.vercel.app/failed-to-push-some-refs-rejected-fetch-first.md",
+      "json_url": "https://informai.vercel.app/json/failed-to-push-some-refs-rejected-fetch-first.json"
     },
     {
       "slug": "fatal-need-to-specify-how-to-reconcile-divergent-branches",
@@ -112,6 +117,9 @@
       "query_title": "fatal: Need to specify how to reconcile divergent branches",
       "direct_answer": "`git pull` stops with exit code 128 when local and remote branches both have new commits and no pull strategy is configured. Pass `--no-rebase` (merge), `--rebase` or `--ff-only` once, or set `pull.rebase` or `pull.ff` in git config. Nothing is merged or changed when this error appears; the fetch already completed.",
       "last_verified": "2026-12-05",
+      "verification_method": "reproduced",
+      "reported_since": "2021-10",
+      "status": "workaround_verified",
       "scope": {
         "target": "git pull with divergent local and remote branches",
         "versions": "Reproduced on git 2.50.1 (Apple Git-155) with an empty global config",
@@ -203,10 +211,12 @@
       },
       "related_slugs": [
         "fatal-refusing-to-merge-unrelated-histories",
-        "failed-to-push-some-refs-rejected-fetch-first"
+        "failed-to-push-some-refs-rejected-fetch-first",
+        "git-2-56-help-exit-code-and-output-changes"
       ],
       "url": "https://informai.vercel.app/fatal-need-to-specify-how-to-reconcile-divergent-branches/",
-      "markdown_url": "https://informai.vercel.app/fatal-need-to-specify-how-to-reconcile-divergent-branches.md"
+      "markdown_url": "https://informai.vercel.app/fatal-need-to-specify-how-to-reconcile-divergent-branches.md",
+      "json_url": "https://informai.vercel.app/json/fatal-need-to-specify-how-to-reconcile-divergent-branches.json"
     },
     {
       "slug": "fatal-not-a-git-repository",
@@ -215,6 +225,8 @@
       "query_title": "fatal: not a git repository (or any of the parent directories): .git",
       "direct_answer": "Git searched the current directory and every parent for a `.git` directory and found none, so the command exits with code 128. Run it inside the repository (`cd` into it or use `git -C <path>`), or create one with `git init`. A damaged `.git` (for example a missing HEAD file) produces the same message.",
       "last_verified": "2026-12-05",
+      "verification_method": "reproduced",
+      "status": "workaround_verified",
       "scope": {
         "target": "Any git command that needs a repository",
         "versions": "Reproduced on git 2.50.1 (Apple Git-155)",
@@ -308,7 +320,8 @@
       },
       "related_slugs": [],
       "url": "https://informai.vercel.app/fatal-not-a-git-repository/",
-      "markdown_url": "https://informai.vercel.app/fatal-not-a-git-repository.md"
+      "markdown_url": "https://informai.vercel.app/fatal-not-a-git-repository.md",
+      "json_url": "https://informai.vercel.app/json/fatal-not-a-git-repository.json"
     },
     {
       "slug": "fatal-refusing-to-merge-unrelated-histories",
@@ -317,6 +330,9 @@
       "query_title": "fatal: refusing to merge unrelated histories",
       "direct_answer": "Git 2.9 and later aborts `git merge` or a merging `git pull` with exit code 128 when the two branches share no common commit. Add `--allow-unrelated-histories` to combine them once. It usually happens after creating a remote repository with its own README or LICENSE commit and pulling it into a separately initialized local repository.",
       "last_verified": "2026-12-05",
+      "verification_method": "reproduced",
+      "reported_since": "2016-06",
+      "status": "workaround_verified",
       "scope": {
         "target": "git merge, git pull (merge mode)",
         "versions": "Git 2.9.0+; reproduced on git 2.50.1 (Apple Git-155)",
@@ -417,45 +433,712 @@
         "failed-to-push-some-refs-rejected-fetch-first"
       ],
       "url": "https://informai.vercel.app/fatal-refusing-to-merge-unrelated-histories/",
-      "markdown_url": "https://informai.vercel.app/fatal-refusing-to-merge-unrelated-histories.md"
+      "markdown_url": "https://informai.vercel.app/fatal-refusing-to-merge-unrelated-histories.md",
+      "json_url": "https://informai.vercel.app/json/fatal-refusing-to-merge-unrelated-histories.json"
+    },
+    {
+      "slug": "git-2-56-help-exit-code-and-output-changes",
+      "topic": "git",
+      "category": "changelog",
+      "query_title": "Git 2.55 to 2.56: exit code and output changes that break scripts",
+      "direct_answer": "Git 2.56.0 (2026-09-28) makes `git <command> -h` exit 0 instead of 129, changes `git status` advice text, and indents root commits in `git log --graph`. Scripts that test for exit code 129 or parse this human-readable output break. Use plumbing commands or `--porcelain` output in scripts.",
+      "last_verified": "2026-12-05",
+      "verification_method": "mixed",
+      "reported_since": "2026-09",
+      "status": "breaking_change",
+      "scope": {
+        "target": "Scripts and tools that call git and inspect exit codes or text output",
+        "versions": "Git 2.55.x vs 2.56.0+; old behavior reproduced on git 2.50.1",
+        "environment": "macOS, git 2.50.1 (Apple Git-155): `git status -h` exits 129; 2.56 behavior from release notes"
+      },
+      "facts_table": [
+        {
+          "parameter": "`git <cmd> -h` exit code",
+          "value": "129 before 2.56.0, 0 from 2.56.0",
+          "notes": "Also `git rev-parse --parseopt` with `-h`."
+        },
+        {
+          "parameter": "Release date",
+          "value": "2026-09-28",
+          "notes": "Tag v2.56.0."
+        },
+        {
+          "parameter": "Usage errors",
+          "value": "Still 129",
+          "notes": "Only explicitly requested help changed."
+        }
+      ],
+      "works_when": [
+        "Scripts check usage with an invalid option rather than `-h`.",
+        "Scripts read `--porcelain` or plumbing output instead of advice text."
+      ],
+      "fails_when": [
+        "Wrapper scripts or test suites that assert `git cmd -h` returns 129.",
+        "Parsers of `git log --graph` output that assume root commits align with the previous line.",
+        "Scripts matching the exact advice text of `git status` for diverged branches."
+      ],
+      "sub_queries": [
+        {
+          "query": "git -h exit code 129",
+          "answer": "Before Git 2.56.0, `git <command> -h` exited 129. From 2.56.0 it exits 0; usage errors still exit 129."
+        },
+        {
+          "query": "git 2.56 breaking changes",
+          "answer": "Help exit code 0, new `git status` advice text, indented root commits in `log --graph`, and typo advice for `origin/main` arguments."
+        }
+      ],
+      "avoid": [
+        {
+          "approach": "Asserting `git cmd -h` exits 129 in tests",
+          "symptom": "Test failures after upgrading to 2.56",
+          "alternative": "Assert on an invalid option, which still returns 129."
+        },
+        {
+          "approach": "Parsing porcelain-for-humans output",
+          "symptom": "Breaks when advice or graph layout changes",
+          "alternative": "Use `--porcelain`, `--format` or plumbing commands."
+        }
+      ],
+      "steps_or_fix": [
+        "Search scripts for `129` near git calls.",
+        "Replace text parsing of `git status` with `--porcelain=v2 --branch`.",
+        "Pin the Git version in CI if output must stay identical."
+      ],
+      "changes": [
+        {
+          "area": "`git <cmd> -h`",
+          "before": "Exit code 129",
+          "after": "Exit code 0",
+          "breaks": "`test $? -eq 129` checks fail",
+          "fix": "Test for 0, or stop asserting on help exit codes."
+        },
+        {
+          "area": "`git status` diverged/behind advice",
+          "before": "Generic pull advice",
+          "after": "Suggests `git pull <remote> <branch>`",
+          "breaks": "Scripts grepping the advice text",
+          "fix": "Use `git status --porcelain=v2 --branch`."
+        },
+        {
+          "area": "`git log --graph`",
+          "before": "Root commits drawn in the same column",
+          "after": "Root commits indented",
+          "breaks": "Graph-output parsers misalign",
+          "fix": "Use `git rev-list --parents` for topology."
+        },
+        {
+          "area": "`git push origin/main`, `git branch origin main`",
+          "before": "Plain error",
+          "after": "Typo advice added",
+          "breaks": "Tests comparing stderr text",
+          "fix": "Compare exit codes, not messages."
+        }
+      ],
+      "minimal_example": "git status -h >/dev/null 2>&1; echo $?   # 129 on git <= 2.55, 0 on git >= 2.56\ngit status --bogus >/dev/null 2>&1; echo $?   # 129 on all versions",
+      "sources": [
+        {
+          "title": "Git 2.56.0 release notes",
+          "url": "https://github.com/git/git/blob/master/Documentation/RelNotes/2.56.0.adoc"
+        }
+      ],
+      "related_slugs": [
+        "git-cve-2026-111760-fixed-versions",
+        "fatal-need-to-specify-how-to-reconcile-divergent-branches"
+      ],
+      "url": "https://informai.vercel.app/git-2-56-help-exit-code-and-output-changes/",
+      "markdown_url": "https://informai.vercel.app/git-2-56-help-exit-code-and-output-changes.md",
+      "json_url": "https://informai.vercel.app/json/git-2-56-help-exit-code-and-output-changes.json"
+    },
+    {
+      "slug": "git-cve-2026-111760-fixed-versions",
+      "topic": "git",
+      "category": "procedure",
+      "query_title": "Git CVE-2026-111760 recursive clone RCE: which Git versions are fixed?",
+      "direct_answer": "Upgrade to Git 2.56.1, or to 2.55.1, 2.54.1, 2.53.1, 2.52.1, 2.51.3 or 2.50.2 on older lines, all released on 2026-10-23. These fix CVE-2026-111760 (code execution via `git clone --recursive`) and five other CVEs. Until then, avoid recursive clones of untrusted repositories.",
+      "last_verified": "2026-12-05",
+      "verification_method": "mixed",
+      "reported_since": "2026-10",
+      "status": "resolved",
+      "scope": {
+        "target": "Git command line (git-scm), every platform",
+        "versions": "Fixed: 2.50.2, 2.51.3, 2.52.1, 2.53.1, 2.54.1, 2.55.1, 2.56.1; all earlier releases are affected",
+        "environment": "Version check reproduced on macOS with git 2.50.1 (Apple Git-155); CVE details from the Git release notes"
+      },
+      "facts_table": [
+        {
+          "parameter": "Release date",
+          "value": "2026-10-23",
+          "notes": "Tag dates of v2.50.2 and v2.56.1 in git/git."
+        },
+        {
+          "parameter": "CVE-2026-111760",
+          "value": "Remote code execution on recursive clone",
+          "notes": "A crafted repo makes Git replace a submodule gitfile with a symlink to attacker config or hooks."
+        },
+        {
+          "parameter": "CVE-2026-113408",
+          "value": "Path traversal via an advertised unborn HEAD",
+          "notes": "`refs/heads/../../../TARGET` with the files ref backend writes outside `.git/refs`."
+        },
+        {
+          "parameter": "CVE-2026-114467",
+          "value": "Stack corruption on merge",
+          "notes": "A tag with more than two GPG signatures; `git merge` of that tag crashes."
+        },
+        {
+          "parameter": "CVE-2026-114469, CVE-2026-105437",
+          "value": "Out-of-bounds read / heap overflow",
+          "notes": "Inflating binary patch in `git apply`; huge merges with large `conflict-marker-size`."
+        },
+        {
+          "parameter": "CVE-2026-114466",
+          "value": "`fast-import` options now refused",
+          "notes": "`rewrite-submodules-to/from` and `export-pack-edges` in the input stream need `--allow-unsafe-features`."
+        },
+        {
+          "parameter": "Git for Windows",
+          "value": "2.56.1.windows.1 (2026-11-10)",
+          "notes": "Released later than upstream; check `git --version` on Windows separately."
+        }
+      ],
+      "works_when": [
+        "`git --version` reports one of the fixed versions or a later release.",
+        "Recursive clones are limited to trusted repositories until every machine and CI image is upgraded."
+      ],
+      "fails_when": [
+        "macOS Command Line Tools ship git 2.50.1 (Apple Git-155): the version predates the fix; whether Apple backported it was not verified.",
+        "CI images and Docker base images pin an older Git package.",
+        "A distribution backports the fix without changing the upstream version number; check its advisory, not `git --version`."
+      ],
+      "sub_queries": [
+        {
+          "query": "Is git 2.50.1 vulnerable to CVE-2026-111760?",
+          "answer": "Yes. 2.50.1 predates the fix; 2.50.2 is the first fixed release on the 2.50 line."
+        },
+        {
+          "query": "git clone --recursive security issue 2026",
+          "answer": "CVE-2026-111760: a malicious repository can run code during a recursive clone. Fixed in Git 2.56.1 and the backport releases from 2026-10-23."
+        },
+        {
+          "query": "fast-import feature forbidden without --allow-unsafe-features",
+          "answer": "Since the 2026-10-23 releases, `rewrite-submodules-to`, `rewrite-submodules-from` and `export-pack-edges` in the stream need `--allow-unsafe-features`."
+        }
+      ],
+      "avoid": [
+        {
+          "approach": "Cloning untrusted repositories with `--recurse-submodules` on an unpatched Git",
+          "symptom": "Hooks or config from the attacker run on your machine",
+          "alternative": "Upgrade first, or clone without submodules and inspect `.gitmodules`."
+        },
+        {
+          "approach": "Trusting `git --version` alone on distro packages",
+          "symptom": "False alarm or false confidence when fixes are backported",
+          "alternative": "Read the distribution security advisory for the package version."
+        }
+      ],
+      "steps_or_fix": [
+        "Run `git --version` on every developer machine and CI image.",
+        "Upgrade to 2.56.1 or the fixed release of your line (2.50.2 to 2.55.1).",
+        "On Windows, install Git for Windows 2.56.1.windows.1 or later.",
+        "Rebuild CI images that pin a Git package."
+      ],
+      "minimal_example": "# prints OK or VULNERABLE for the 2026-10-23 Git security releases\ngit --version | awk '{split($3,v,\".\"); maj=v[1]+0; min=v[2]+0; pat=v[3]+0\n  need = (min==50)?2 : (min==51)?3 : (min>=52 && min<=56)?1 : -1\n  ok = (maj>2) || (min>56) || (need>=0 && pat>=need)\n  print (ok ? \"OK \" : \"VULNERABLE \") $3; exit !ok}'",
+      "sources": [
+        {
+          "title": "Git 2.50.2 release notes (CVE details)",
+          "url": "https://github.com/git/git/blob/master/Documentation/RelNotes/2.50.2.adoc"
+        },
+        {
+          "title": "Git 2.56.1 release notes",
+          "url": "https://github.com/git/git/blob/master/Documentation/RelNotes/2.56.1.adoc"
+        },
+        {
+          "title": "GHSA-vp2w-7xxj-jvxr",
+          "url": "https://github.com/git/git/security/advisories/GHSA-vp2w-7xxj-jvxr"
+        }
+      ],
+      "related_slugs": [
+        "git-for-windows-brotli-cve-2026-111497-fixed-version"
+      ],
+      "url": "https://informai.vercel.app/git-cve-2026-111760-fixed-versions/",
+      "markdown_url": "https://informai.vercel.app/git-cve-2026-111760-fixed-versions.md",
+      "json_url": "https://informai.vercel.app/json/git-cve-2026-111760-fixed-versions.json"
+    },
+    {
+      "slug": "git-for-windows-brotli-cve-2026-111497-fixed-version",
+      "topic": "git",
+      "category": "procedure",
+      "query_title": "Git for Windows bundled Brotli and CVE-2026-111497: which version is fixed?",
+      "direct_answer": "Git for Windows 2.56.0.windows.4, released 2026-10-26, is the first build that bundles Brotli 1.2.1, which fixes the out-of-bounds write CVE-2026-111497. Builds 2.56.0.windows.3 and earlier bundle Brotli 1.2.0. Git uses it through libcurl to decode `Content-Encoding: br` HTTP responses.",
+      "last_verified": "2026-12-05",
+      "verification_method": "documentation",
+      "reported_since": "2026-10",
+      "status": "resolved",
+      "scope": {
+        "target": "Git for Windows (bundled curl and Brotli)",
+        "versions": "Affected: 2.56.0.windows.3 and earlier; fixed: 2.56.0.windows.4 and later",
+        "environment": "From the Git for Windows issue tracker and release list; not reproduced on Windows"
+      },
+      "facts_table": [
+        {
+          "parameter": "Fixed build",
+          "value": "2.56.0.windows.4",
+          "notes": "Released 2026-10-26."
+        },
+        {
+          "parameter": "Bundled Brotli in fixed build",
+          "value": "1.2.1-1",
+          "notes": "Reported from `etc/package-versions.txt`."
+        },
+        {
+          "parameter": "Last affected build",
+          "value": "2.56.0.windows.3 (2026-10-22)",
+          "notes": "Shipped Brotli 1.2.0."
+        },
+        {
+          "parameter": "Why Git is exposed",
+          "value": "libcurl automatic decompression",
+          "notes": "Git sets `CURLOPT_ENCODING \"\"`, so `br` responses are decoded."
+        },
+        {
+          "parameter": "Upstream fix",
+          "value": "google/brotli v1.2.1 (2026-10-21)",
+          "notes": "Out-of-bounds write."
+        }
+      ],
+      "works_when": [
+        "`git --version` shows 2.56.0.windows.4 or a later Git for Windows release.",
+        "`etc/package-versions.txt` in the install folder lists `mingw-w64-ucrt-x86_64-brotli 1.2.1` or later."
+      ],
+      "fails_when": [
+        "GitHub Desktop and other tools that bundle their own Git for Windows copy keep their bundled version until they update.",
+        "Portable and MinGit copies unpacked earlier are not updated by the installer.",
+        "Not reproduced: this page relies on the maintainers' issue thread and release list."
+      ],
+      "sub_queries": [
+        {
+          "query": "Which Brotli version does Git for Windows bundle?",
+          "answer": "2.56.0.windows.4 and later bundle Brotli 1.2.1; 2.56.0.windows.3 and earlier bundle 1.2.0."
+        },
+        {
+          "query": "How to check Brotli version in Git for Windows",
+          "answer": "Read `etc/package-versions.txt` in the Git install folder and look for the `brotli` line."
+        }
+      ],
+      "avoid": [
+        {
+          "approach": "Updating only the system Git for Windows",
+          "symptom": "Bundled copies in other apps stay on Brotli 1.2.0",
+          "alternative": "Update each app that ships its own Git, or point it to the system Git."
+        }
+      ],
+      "steps_or_fix": [
+        "Run `git --version` in Git Bash or PowerShell.",
+        "Install Git for Windows 2.56.0.windows.4 or later (current: 2.56.1.windows.2).",
+        "Check `etc/package-versions.txt` for `brotli 1.2.1`.",
+        "Update applications that bundle their own Git."
+      ],
+      "minimal_example": "# Git Bash: show bundled brotli and curl versions\ngrep -E \"brotli|curl \" \"$(dirname \"$(dirname \"$(which git)\")\")/etc/package-versions.txt\"",
+      "sources": [
+        {
+          "title": "git-for-windows/git#6514",
+          "url": "https://github.com/git-for-windows/git/issues/6514"
+        },
+        {
+          "title": "Git for Windows releases",
+          "url": "https://github.com/git-for-windows/git/releases"
+        }
+      ],
+      "related_slugs": [
+        "git-cve-2026-111760-fixed-versions",
+        "github-desktop-3-6-10-fetch-pull-slow-windows"
+      ],
+      "url": "https://informai.vercel.app/git-for-windows-brotli-cve-2026-111497-fixed-version/",
+      "markdown_url": "https://informai.vercel.app/git-for-windows-brotli-cve-2026-111497-fixed-version.md",
+      "json_url": "https://informai.vercel.app/json/git-for-windows-brotli-cve-2026-111497-fixed-version.json"
+    },
+    {
+      "slug": "git-for-windows-unzip-command-not-found",
+      "topic": "git",
+      "category": "error",
+      "query_title": "Git Bash: unzip: command not found after Git for Windows 2.56.1(2)",
+      "direct_answer": "Git for Windows 2.56.1.windows.2 (2026-11-30) no longer ships `unzip.exe`, so `unzip` in Git Bash fails with \"command not found\". The maintainers will not restore it because Git does not need it. Use Windows' built-in `tar.exe` (BSD tar extracts .zip) or PowerShell `Expand-Archive`.",
+      "last_verified": "2026-12-05",
+      "verification_method": "mixed",
+      "reported_since": "2026-12",
+      "status": "breaking_change",
+      "scope": {
+        "target": "Git Bash scripts and makefiles on Windows that call unzip",
+        "versions": "Removed in Git for Windows 2.56.1.windows.2; present in 2.56.1.windows.1",
+        "environment": "Removal from git-for-windows/git#6585; BSD tar extracting .zip reproduced with bsdtar 3.5.3 on macOS"
+      },
+      "facts_table": [
+        {
+          "parameter": "Removed in",
+          "value": "2.56.1.windows.2",
+          "notes": "Released 2026-11-30."
+        },
+        {
+          "parameter": "Maintainer decision",
+          "value": "Not restored",
+          "notes": "Only tools Git needs are shipped; use MSYS2 for more."
+        },
+        {
+          "parameter": "Replacement",
+          "value": "`C:\\Windows\\System32\\tar.exe -xf file.zip`",
+          "notes": "BSD tar reads zip archives."
+        },
+        {
+          "parameter": "`etc/package-versions.txt`",
+          "value": "Still listed unzip (bug)",
+          "notes": "A fix to remove the entry was submitted."
+        }
+      ],
+      "works_when": [
+        "Scripts call `tar -xf archive.zip` with the Windows `tar.exe` (Windows 10 1803 and later).",
+        "Full MSYS2 is installed and `pacman -S unzip` adds the tool."
+      ],
+      "fails_when": [
+        "Git Bash puts its own GNU `tar` first in PATH: GNU tar cannot read .zip, so call `/c/Windows/System32/tar.exe` explicitly.",
+        "Scripts that rely on `unzip -l` listing format."
+      ],
+      "sub_queries": [
+        {
+          "query": "Git Bash unzip missing",
+          "answer": "Removed in Git for Windows 2.56.1.windows.2. Use `/c/Windows/System32/tar.exe -xf file.zip` or PowerShell `Expand-Archive`."
+        },
+        {
+          "query": "extract zip in Git Bash without unzip",
+          "answer": "Run `/c/Windows/System32/tar.exe -xf file.zip -C outdir`; Windows tar is BSD tar and reads zip."
+        }
+      ],
+      "avoid": [
+        {
+          "approach": "Downgrading Git for Windows to keep unzip",
+          "symptom": "Misses later security fixes",
+          "alternative": "Use Windows tar.exe or MSYS2 unzip."
+        },
+        {
+          "approach": "Calling plain `tar` in Git Bash for .zip",
+          "symptom": "GNU tar fails: \"This does not look like a tar archive\"",
+          "alternative": "Use the full path `/c/Windows/System32/tar.exe`."
+        }
+      ],
+      "steps_or_fix": [
+        "Replace `unzip file.zip -d out` with `mkdir -p out && /c/Windows/System32/tar.exe -xf file.zip -C out`.",
+        "Or use `powershell -Command \"Expand-Archive file.zip out\"`.",
+        "For full Unix tooling, install MSYS2 and `pacman -S unzip`."
+      ],
+      "matrix": {
+        "cause": "Git for Windows 2.56.1.windows.2 stopped shipping unzip.exe; Git itself does not need it.",
+        "fix": "Use `/c/Windows/System32/tar.exe -xf file.zip` or PowerShell `Expand-Archive`."
+      },
+      "minimal_example": "mkdir -p out && /c/Windows/System32/tar.exe -xf archive.zip -C out && ls out",
+      "sources": [
+        {
+          "title": "git-for-windows/git#6585",
+          "url": "https://github.com/git-for-windows/git/issues/6585"
+        },
+        {
+          "title": "Git for Windows releases",
+          "url": "https://github.com/git-for-windows/git/releases"
+        }
+      ],
+      "related_slugs": [
+        "git-for-windows-brotli-cve-2026-111497-fixed-version"
+      ],
+      "url": "https://informai.vercel.app/git-for-windows-unzip-command-not-found/",
+      "markdown_url": "https://informai.vercel.app/git-for-windows-unzip-command-not-found.md",
+      "json_url": "https://informai.vercel.app/json/git-for-windows-unzip-command-not-found.json"
+    },
+    {
+      "slug": "github-desktop-3-6-10-fetch-pull-slow-windows",
+      "topic": "git",
+      "category": "error",
+      "query_title": "GitHub Desktop 3.6.10+ fetch and pull take minutes on Windows",
+      "direct_answer": "Since GitHub Desktop 3.6.10, which bundles Git for Windows 2.56.0.windows.4, fetch and pull can hang for minutes with high CPU on Windows. The bug is open as of 3.7.1. Running `git config maintenance.auto false` in the repository stopped the slowdown for affected users.",
+      "last_verified": "2026-12-05",
+      "verification_method": "documentation",
+      "reported_since": "2026-11",
+      "status": "active_bug",
+      "scope": {
+        "target": "GitHub Desktop on Windows 10 and 11",
+        "versions": "3.6.10 to 3.7.1 reported; 3.7.2 (2026-12-04) fixes a separate input delay (#23219), not this issue",
+        "environment": "From desktop/desktop#23115 (31 comments); not reproduced, the maintainers could not reproduce it in a VM"
+      },
+      "facts_table": [
+        {
+          "parameter": "First affected version",
+          "value": "3.6.10",
+          "notes": "Only change from 3.6.9: bundled Git for Windows 2.56.0.windows.2 to 2.56.0.windows.4."
+        },
+        {
+          "parameter": "Symptom",
+          "value": "Fetch/pull takes 5-20 minutes",
+          "notes": "`Git for Windows` process at high CPU and disk."
+        },
+        {
+          "parameter": "Confirmed workaround",
+          "value": "`git config maintenance.auto false`",
+          "notes": "Reported working by an affected user on 3.7.1."
+        },
+        {
+          "parameter": "Suspected cause",
+          "value": "Auto `git maintenance` runs in the foreground",
+          "notes": "`--detach` is unsupported on Windows, so Desktop waits for it."
+        },
+        {
+          "parameter": "Partial workaround",
+          "value": "Toggle \"Use system OpenSSH\" and restart",
+          "notes": "Works for one fetch only."
+        }
+      ],
+      "works_when": [
+        "`maintenance.auto` is `false` for the repository.",
+        "The repository is small: reporters with code-only repositories saw little slowdown."
+      ],
+      "fails_when": [
+        "Large repositories with many binary files (thousands of images) are hit hardest.",
+        "Repositories inside WSL2 paths are reported even slower.",
+        "Disabling auto maintenance also stops automatic `git gc`; run `git maintenance run` manually now and then."
+      ],
+      "sub_queries": [
+        {
+          "query": "GitHub Desktop fetch origin very slow 2026",
+          "answer": "Known open bug since 3.6.10 on Windows (desktop/desktop#23115). Set `git config maintenance.auto false` in the repository."
+        },
+        {
+          "query": "Does GitHub Desktop 3.7.2 fix slow fetch?",
+          "answer": "No. 3.7.2 fixes an input delay before commit, fetch, pull and push (#23219); the slow fetch itself is still open."
+        },
+        {
+          "query": "git maintenance --detach Windows",
+          "answer": "`--detach` is not supported on Windows, so automatic maintenance after fetch or commit runs in the foreground."
+        }
+      ],
+      "avoid": [
+        {
+          "approach": "Downgrading to 3.6.9 or 3.6.7",
+          "symptom": "Auto-update reinstalls 3.6.10+ and older builds miss security fixes",
+          "alternative": "Keep the current version and disable `maintenance.auto`."
+        },
+        {
+          "approach": "Turning antivirus off permanently",
+          "symptom": "No reported improvement; reduced protection",
+          "alternative": "Leave it on; use the config workaround."
+        }
+      ],
+      "steps_or_fix": [
+        "Open the repository in a terminal (Repository > Open in Command Prompt).",
+        "Run `git config maintenance.auto false`.",
+        "Fetch again from GitHub Desktop.",
+        "Run `git maintenance run` manually every few weeks."
+      ],
+      "matrix": {
+        "cause": "Automatic `git maintenance` after fetch runs in the foreground on Windows with the Git bundled since 3.6.10.",
+        "fix": "Run `git config maintenance.auto false` in the repository; run `git maintenance run` manually."
+      },
+      "minimal_example": "git config maintenance.auto false\ngit config --get maintenance.auto   # prints: false",
+      "sources": [
+        {
+          "title": "desktop/desktop#23115",
+          "url": "https://github.com/desktop/desktop/issues/23115"
+        },
+        {
+          "title": "GitHub Desktop releases",
+          "url": "https://github.com/desktop/desktop/releases"
+        }
+      ],
+      "related_slugs": [
+        "git-for-windows-brotli-cve-2026-111497-fixed-version"
+      ],
+      "url": "https://informai.vercel.app/github-desktop-3-6-10-fetch-pull-slow-windows/",
+      "markdown_url": "https://informai.vercel.app/github-desktop-3-6-10-fetch-pull-slow-windows.md",
+      "json_url": "https://informai.vercel.app/json/github-desktop-3-6-10-fetch-pull-slow-windows.json"
+    },
+    {
+      "slug": "anthropic-sdk-major-versions-2026-10-21-breaking-changes",
+      "topic": "llm-api",
+      "category": "changelog",
+      "query_title": "Anthropic Python SDK 2.0 / TypeScript SDK 1.0: what breaks when upgrading",
+      "direct_answer": "The SDK majors released on 2026-10-21 (Python 2.0.0, TypeScript 1.0.0, Go 2.0.0, Java 3.0.0, C# 13.0.0) send API version `2026-10-21` by default, which rejects sampling parameters. They also send API keys as `Authorization: Bearer`, accept one credential per client, and drop Text Completions in several SDKs. The license changes from MIT to Apache 2.0.",
+      "last_verified": "2026-12-05",
+      "verification_method": "documentation",
+      "reported_since": "2026-10",
+      "status": "breaking_change",
+      "scope": {
+        "target": "Code upgrading the official Anthropic SDKs or the ant CLI across a major version",
+        "versions": "Python 1.x to 2.0.0, TypeScript 0.x to 1.0.0, Go 1.x to 2.0.0 (module path /v2), Java 2.x to 3.0.0, C# 12.x to 13.0.0, ant CLI 1.x to 2.0.0",
+        "environment": "From Anthropic's migration guide (SDK and CLI changes section); not run"
+      },
+      "facts_table": [
+        {
+          "parameter": "Release date",
+          "value": "2026-10-21",
+          "notes": "Same day as API version 2026-10-21."
+        },
+        {
+          "parameter": "TypeScript platform packages",
+          "value": "Move to v1 together",
+          "notes": "bedrock-sdk, vertex-sdk, foundry-sdk, aws-sdk, google-cloud-sdk."
+        },
+        {
+          "parameter": "Go import path",
+          "value": "`github.com/anthropics/anthropic-sdk-go/v2`",
+          "notes": "Old path keeps resolving v1."
+        }
+      ],
+      "works_when": [
+        "The SDK and every platform package are upgraded together.",
+        "Proxies accept `Authorization: Bearer` for the API key."
+      ],
+      "fails_when": [
+        "A gateway that reads or injects `X-Api-Key` no longer sees the key.",
+        "Two credentials passed to one client (`api_key` and `auth_token`) raise `ValueError` in Python.",
+        "TypeScript tool runner code using `compactionControl`."
+      ],
+      "sub_queries": [
+        {
+          "query": "anthropic sdk X-Api-Key Authorization Bearer",
+          "answer": "The 2026-10-21 SDK majors send the key as `Authorization: Bearer`. Update proxies that read `X-Api-Key`."
+        },
+        {
+          "query": "anthropic python sdk 2.0 ValueError credentials",
+          "answer": "A client now holds one credential. Passing two of `api_key`, `auth_token`, `credentials`, `config` or `profile` raises `ValueError`."
+        }
+      ],
+      "avoid": [
+        {
+          "approach": "Upgrading only `@anthropic-ai/sdk` but not platform packages",
+          "symptom": "A second, older SDK copy gets installed",
+          "alternative": "Move bedrock/vertex/foundry/aws/google-cloud packages to v1 in the same change."
+        },
+        {
+          "approach": "Changing the Go version without the /v2 path",
+          "symptom": "Builds keep using v1 silently",
+          "alternative": "Rewrite imports to `.../anthropic-sdk-go/v2`."
+        }
+      ],
+      "steps_or_fix": [
+        "Upgrade SDK and platform packages together.",
+        "Remove sampling parameters or pin `2023-06-01`.",
+        "Check proxies for `X-Api-Key` handling.",
+        "Run type checks and tests; fix `MessageParam` usages."
+      ],
+      "changes": [
+        {
+          "area": "Default API version",
+          "before": "`2023-06-01`",
+          "after": "`2026-10-21`",
+          "breaks": "`temperature`/`top_p`/`top_k` return 400",
+          "fix": "Remove them or pin the old version per request."
+        },
+        {
+          "area": "API key header",
+          "before": "`X-Api-Key`",
+          "after": "`Authorization: Bearer <key>`",
+          "breaks": "Proxies keyed on `X-Api-Key`",
+          "fix": "Update the proxy or send `X-Api-Key` yourself."
+        },
+        {
+          "area": "Credentials per client",
+          "before": "API key and auth token sent together",
+          "after": "Exactly one credential",
+          "breaks": "`ValueError` (Python) when passing two",
+          "fix": "Pass one; follow credential precedence."
+        },
+        {
+          "area": "`MessageParam` type",
+          "before": "One type for all roles",
+          "after": "Union: `UserMessageParam`, `AssistantMessageParam`, `SystemMessageParam`",
+          "breaks": "Type errors in code constructing typed objects",
+          "fix": "Dict literals need no change; use role-specific types."
+        },
+        {
+          "area": "Text Completions",
+          "before": "Available",
+          "after": "Removed in TypeScript, Go, Java, Ruby and the CLI",
+          "breaks": "Calls to completions methods fail",
+          "fix": "Use the Messages API."
+        },
+        {
+          "area": "Tool runner compaction (TS, Ruby)",
+          "before": "`compactionControl` option",
+          "after": "Removed",
+          "breaks": "Unknown property error",
+          "fix": "Use server-side compaction."
+        },
+        {
+          "area": "License",
+          "before": "MIT",
+          "after": "Apache 2.0",
+          "breaks": "License audits",
+          "fix": "Update dependency license records."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Migrating to API version 2026-10-21",
+          "url": "https://platform.claude.com/docs/en/api/migration-2026-10-21"
+        },
+        {
+          "title": "Claude Platform release notes",
+          "url": "https://platform.claude.com/docs/en/release-notes/overview"
+        }
+      ],
+      "related_slugs": [
+        "claude-api-temperature-400-api-version-2026-10-21",
+        "claude-thinking-block-bound-to-different-conversation"
+      ],
+      "url": "https://informai.vercel.app/anthropic-sdk-major-versions-2026-10-21-breaking-changes/",
+      "markdown_url": "https://informai.vercel.app/anthropic-sdk-major-versions-2026-10-21-breaking-changes.md",
+      "json_url": "https://informai.vercel.app/json/anthropic-sdk-major-versions-2026-10-21-breaking-changes.json"
     },
     {
       "slug": "claude-api-413-request-too-large",
       "topic": "llm-api",
       "category": "limit",
       "query_title": "Claude API 413 request_too_large: what is the maximum request size?",
-      "direct_answer": "HTTP 413 `request_too_large` means the request body exceeded the API's byte limit, 32 MB for the Messages API. It is about bytes, not tokens: base64 images and PDFs are the usual cause. Upload large files once with the Files API and reference them by `file_id`, or resize and split the input.",
+      "direct_answer": "HTTP 413 `request_too_large` means the request body exceeded the byte limit: 128 MB for the Messages API on the first-party Claude API since October 28, 2026 (32 MB before). It counts bytes, not tokens, so base64 images and PDFs are the usual cause. Upload large files with the Files API and send `file_id`, or split the input.",
       "last_verified": "2026-12-05",
+      "verification_method": "documentation",
+      "reported_since": "2026-10",
+      "status": "workaround_verified",
       "scope": {
-        "target": "Anthropic Claude API, Messages endpoint",
-        "versions": "Limits as documented on 2026-12-05",
-        "environment": "Checked against Anthropic's API reference; not reproduced with live requests"
+        "target": "Anthropic Claude API: Messages, Token Counting, Batch and Files endpoints",
+        "versions": "Limits as documented on 2026-12-05; Messages limit raised from 32 MB to 128 MB on 2026-10-28",
+        "environment": "Checked against Anthropic's API reference and release notes; not reproduced with live requests"
       },
       "facts_table": [
         {
           "parameter": "Status / type",
           "value": "413 `request_too_large`",
-          "notes": "SDK exception: `ContentTooLargeError` (Python, TypeScript)."
+          "notes": "SDK exception: `ContentTooLargeError` (Python, TypeScript). Cloudflare returns it before the request reaches the API."
         },
         {
-          "parameter": "Messages API body limit",
-          "value": "32 MB",
-          "notes": "Includes base64 overhead (~33% larger than the raw file)."
+          "parameter": "Messages API / Token Counting body limit",
+          "value": "128 MB",
+          "notes": "First-party Claude API since 2026-10-28; was 32 MB. Includes base64 overhead (~33%)."
+        },
+        {
+          "parameter": "Batch API / Files API upload",
+          "value": "256 MB / 500 MB",
+          "notes": "Per request."
+        },
+        {
+          "parameter": "Amazon Bedrock / Google Cloud (Google managed)",
+          "value": "20 MB / 30 MB",
+          "notes": "Partner limits; Claude Platform on AWS, Google Cloud (Anthropic managed) and Microsoft Foundry: 32 MB."
         },
         {
           "parameter": "PDF input",
           "value": "Max 600 pages",
-          "notes": "100 pages on 200K-context models."
+          "notes": "100 pages when the request's context window is under 1M tokens."
         },
         {
           "parameter": "Image resolution (high-res models)",
-          "value": "2576 px on the long edge",
-          "notes": "Opus 4.7+, Sonnet 5+; older models 1568 px. Larger images cost tokens, not only bytes."
-        },
-        {
-          "parameter": "Files API reference",
-          "value": "`{\"type\": \"file\", \"file_id\": \"...\"}`",
-          "notes": "File bytes are not resent in each request body."
+          "value": "2,576 px on the long edge",
+          "notes": "Claude 4.7 and later; other models 1,568 px. Larger images are downscaled."
         },
         {
           "parameter": "Too many tokens instead",
@@ -464,13 +1147,14 @@
         }
       ],
       "works_when": [
-        "The serialized JSON body, including base64 data, is under 32 MB.",
+        "The serialized JSON body, including base64 data, is under 128 MB on the first-party Claude API.",
         "Large or repeated files are uploaded once and referenced by `file_id`."
       ],
       "fails_when": [
-        "Several images or PDFs in one request add up past 32 MB even if each is small.",
+        "The same payload goes through Amazon Bedrock (20 MB) or Google Cloud (Google managed, 30 MB): limits there are lower.",
+        "Code or proxies still enforce the old 32 MB client-side check and reject valid requests.",
         "Resending the full conversation each turn grows the body until it exceeds the limit.",
-        "Proxies or gateways in front of the API may enforce lower body limits (not covered here)."
+        "Gateways in front of the API may enforce their own body limits (not covered here)."
       ],
       "steps_or_fix": [
         "Measure the body size: `len(json.dumps(payload).encode())`.",
@@ -478,11 +1162,19 @@
         "Upload large documents with the Files API and send `file_id` references.",
         "Split very large documents across requests, or trim old turns from history."
       ],
-      "minimal_example": "import json\nsize = len(json.dumps(payload).encode())\nprint(f\"{size/1e6:.1f} MB\", \"OK\" if size < 32e6 else \"too large: use Files API\")",
+      "minimal_example": "import json\nsize = len(json.dumps(payload).encode())\nLIMIT = 128e6  # first-party Messages API since 2026-10-28; Bedrock: 20e6\nprint(f\"{size/1e6:.1f} MB\", \"OK\" if size < LIMIT else \"too large: use Files API\")",
       "sources": [
         {
-          "title": "Anthropic API: Errors",
+          "title": "Anthropic API: Errors (request size limits)",
           "url": "https://platform.claude.com/docs/en/api/errors"
+        },
+        {
+          "title": "Anthropic API overview: request size limits",
+          "url": "https://platform.claude.com/docs/en/api/overview"
+        },
+        {
+          "title": "Claude Platform release notes, October 28, 2026",
+          "url": "https://platform.claude.com/docs/en/release-notes/overview"
         },
         {
           "title": "Anthropic docs: Files API",
@@ -492,35 +1184,42 @@
       "sub_queries": [
         {
           "query": "claude api max request size",
-          "answer": "32 MB per Messages API request body, base64 data included."
+          "answer": "128 MB per Messages API request body on the first-party API since 2026-10-28, base64 data included; 32 MB before."
         },
         {
           "query": "claude pdf page limit",
-          "answer": "600 pages per PDF; 100 pages on models with a 200K-token context window."
+          "answer": "600 pages per PDF; 100 pages when the request's context window is under 1M tokens."
         },
         {
-          "query": "base64 size overhead",
-          "answer": "Base64 makes binary data about 33% larger, so a 24 MB file is about 32 MB once encoded."
+          "query": "claude bedrock request size limit",
+          "answer": "Amazon Bedrock limits Claude requests to 20 MB and Google Cloud (Google managed) to 30 MB, below the 128 MB first-party limit."
         }
       ],
       "avoid": [
         {
           "approach": "Resending the same large PDF as base64 on every turn",
-          "symptom": "The body grows past 32 MB and returns 413",
+          "symptom": "The body grows past the limit (128 MB first-party, 20 MB on Bedrock) and returns 413",
           "alternative": "Upload once with the Files API and send the `file_id`."
         },
         {
           "approach": "Sending images above the model's maximum resolution",
-          "symptom": "More bytes toward the 32 MB limit",
+          "symptom": "More bytes toward the request limit for no quality gain",
           "alternative": "Resize to at most 2576 px on the long edge (high-res models)."
+        },
+        {
+          "approach": "Hard-coding a 32 MB pre-flight check",
+          "symptom": "Requests between 32 MB and 128 MB are rejected client-side although the API accepts them",
+          "alternative": "Use 128 MB for the first-party API and the partner's own limit elsewhere."
         }
       ],
       "related_slugs": [
         "claude-api-prompt-is-too-long-context-window-limit",
-        "claude-api-429-rate-limit-error-vs-529-overloaded-error"
+        "claude-api-429-rate-limit-error-vs-529-overloaded-error",
+        "claude-api-temperature-400-api-version-2026-10-21"
       ],
       "url": "https://informai.vercel.app/claude-api-413-request-too-large/",
-      "markdown_url": "https://informai.vercel.app/claude-api-413-request-too-large.md"
+      "markdown_url": "https://informai.vercel.app/claude-api-413-request-too-large.md",
+      "json_url": "https://informai.vercel.app/json/claude-api-413-request-too-large.json"
     },
     {
       "slug": "claude-api-429-rate-limit-error-vs-529-overloaded-error",
@@ -529,6 +1228,8 @@
       "query_title": "Claude API 429 rate_limit_error vs 529 overloaded_error: what is the difference?",
       "direct_answer": "A 429 `rate_limit_error` means your organization exceeded its own limits (requests, input tokens or output tokens per minute) or its monthly spend cap. A 529 `overloaded_error` means the Anthropic API is temporarily over capacity, independent of your usage. The official SDKs retry both automatically, 2 retries by default.",
       "last_verified": "2026-12-05",
+      "verification_method": "documentation",
+      "status": "workaround_verified",
       "scope": {
         "target": "Anthropic Claude API, Messages endpoint (`POST /v1/messages`)",
         "versions": "Current API and official SDKs as documented on 2026-12-05",
@@ -636,10 +1337,12 @@
       ],
       "related_slugs": [
         "claude-api-413-request-too-large",
-        "claude-api-prompt-is-too-long-context-window-limit"
+        "claude-api-prompt-is-too-long-context-window-limit",
+        "claude-sonnet-4-5-retired-404-not-found-error"
       ],
       "url": "https://informai.vercel.app/claude-api-429-rate-limit-error-vs-529-overloaded-error/",
-      "markdown_url": "https://informai.vercel.app/claude-api-429-rate-limit-error-vs-529-overloaded-error.md"
+      "markdown_url": "https://informai.vercel.app/claude-api-429-rate-limit-error-vs-529-overloaded-error.md",
+      "json_url": "https://informai.vercel.app/json/claude-api-429-rate-limit-error-vs-529-overloaded-error.json"
     },
     {
       "slug": "claude-api-prompt-is-too-long-context-window-limit",
@@ -648,6 +1351,8 @@
       "query_title": "Claude API \"prompt is too long\" error: what is the context window limit?",
       "direct_answer": "The Claude API returns HTTP 400 `invalid_request_error` with a message containing \"prompt is too long\" when input exceeds the model's context window. Current models (Opus 5.5, Sonnet 5.5, Haiku 5.5) have 1M-token windows; Claude Haiku 4.5 has 200K. Count tokens with `count_tokens` before sending, then trim, split or compact the conversation.",
       "last_verified": "2026-12-05",
+      "verification_method": "documentation",
+      "status": "workaround_verified",
       "scope": {
         "target": "Anthropic Claude API, Messages endpoint",
         "versions": "Models listed in Anthropic's model table as of 2026-12-05",
@@ -752,7 +1457,8 @@
         "claude-api-stop-reason-max-tokens-truncated-output"
       ],
       "url": "https://informai.vercel.app/claude-api-prompt-is-too-long-context-window-limit/",
-      "markdown_url": "https://informai.vercel.app/claude-api-prompt-is-too-long-context-window-limit.md"
+      "markdown_url": "https://informai.vercel.app/claude-api-prompt-is-too-long-context-window-limit.md",
+      "json_url": "https://informai.vercel.app/json/claude-api-prompt-is-too-long-context-window-limit.json"
     },
     {
       "slug": "claude-api-stop-reason-max-tokens-truncated-output",
@@ -761,6 +1467,8 @@
       "query_title": "Claude API response cut off with stop_reason \"max_tokens\"",
       "direct_answer": "`stop_reason: \"max_tokens\"` means generation reached the `max_tokens` value you sent, so the response ends mid-output with HTTP 200 and no error. Raise `max_tokens` (current models allow up to 128,000) and use streaming for large values. Thinking tokens count toward the same limit.",
       "last_verified": "2026-12-05",
+      "verification_method": "documentation",
+      "status": "workaround_verified",
       "scope": {
         "target": "Anthropic Claude API, Messages endpoint, official SDKs",
         "versions": "Models and SDK defaults as documented on 2026-12-05",
@@ -864,7 +1572,209 @@
         "claude-api-prompt-is-too-long-context-window-limit"
       ],
       "url": "https://informai.vercel.app/claude-api-stop-reason-max-tokens-truncated-output/",
-      "markdown_url": "https://informai.vercel.app/claude-api-stop-reason-max-tokens-truncated-output.md"
+      "markdown_url": "https://informai.vercel.app/claude-api-stop-reason-max-tokens-truncated-output.md",
+      "json_url": "https://informai.vercel.app/json/claude-api-stop-reason-max-tokens-truncated-output.json"
+    },
+    {
+      "slug": "claude-api-temperature-400-api-version-2026-10-21",
+      "topic": "llm-api",
+      "category": "error",
+      "query_title": "Claude API 400 on temperature, top_p or top_k with anthropic-version 2026-10-21",
+      "direct_answer": "API version `2026-10-21` removed `temperature`, `top_p` and `top_k` from the Messages API, so sending any of them returns a 400 error, even at the default value. The new major SDKs (Python 2.0.0, TypeScript 1.0.0) send this version by default and no longer have the parameters. Remove them, or keep that request on `2023-06-01`.",
+      "last_verified": "2026-12-05",
+      "verification_method": "documentation",
+      "reported_since": "2026-10",
+      "status": "breaking_change",
+      "scope": {
+        "target": "Messages API, token counting and Message Batches requests",
+        "versions": "`anthropic-version: 2026-10-21`; Python SDK 2.0.0, TypeScript 1.0.0, Go 2.0.0, Java 3.0.0, C# 13.0.0, PHP 1.0.0, Ruby 2.0.0, ant CLI 2.0.0",
+        "environment": "From Anthropic's migration guide and release notes (2026-10-21); not sent live"
+      },
+      "facts_table": [
+        {
+          "parameter": "Error",
+          "value": "400 `invalid_request_error`",
+          "notes": "For `temperature`, `top_p` or `top_k`, any value."
+        },
+        {
+          "parameter": "Version released",
+          "value": "2026-10-21",
+          "notes": "`2023-06-01` remains available."
+        },
+        {
+          "parameter": "Sampling without the parameters",
+          "value": "Defaults, `temperature` 1.0",
+          "notes": "Same as a 2023-06-01 request that omits them."
+        },
+        {
+          "parameter": "Models already default-only",
+          "value": "Claude 4.7 and later",
+          "notes": "Sample as before after removal."
+        },
+        {
+          "parameter": "Other 400s in 2026-10-21",
+          "value": "`document` blocks in assistant turns; `citations` on user text blocks",
+          "notes": "Move documents to user turns; drop user-side citations."
+        }
+      ],
+      "works_when": [
+        "Requests omit `temperature`, `top_p` and `top_k`.",
+        "Code that needs a lower temperature on older models such as Sonnet 4.6 stays on `2023-06-01`."
+      ],
+      "fails_when": [
+        "Upgrading the SDK major version silently switches the API version: old request dicts with `temperature` start failing.",
+        "Message Batches created with `2026-10-21` fail per request, not at batch creation.",
+        "No replacement setting exists for lower-temperature output on models that accepted it."
+      ],
+      "sub_queries": [
+        {
+          "query": "anthropic python sdk 2.0 temperature error",
+          "answer": "SDK 2.0.0 sends API version 2026-10-21, which rejects `temperature`, `top_p` and `top_k` with a 400. Remove them."
+        },
+        {
+          "query": "Can I still set temperature on Claude?",
+          "answer": "Only with `anthropic-version: 2023-06-01`, and only on models that accept non-default values, such as Claude Sonnet 4.6."
+        },
+        {
+          "query": "claude document block assistant message 400",
+          "answer": "In 2026-10-21, `document` blocks directly in assistant messages return 400. Send documents in user messages."
+        }
+      ],
+      "avoid": [
+        {
+          "approach": "Upgrading the SDK major and keeping old request payloads",
+          "symptom": "400 errors on every request with sampling parameters",
+          "alternative": "Strip `temperature`, `top_p`, `top_k` in the same change."
+        },
+        {
+          "approach": "Sending `temperature: 1` to be explicit",
+          "symptom": "Still 400 in 2026-10-21",
+          "alternative": "Omit the parameter."
+        }
+      ],
+      "steps_or_fix": [
+        "Search request code for `temperature`, `top_p`, `top_k`.",
+        "Delete them, or pin `anthropic-version: 2023-06-01` for requests that need them.",
+        "Move any `document` blocks out of assistant messages.",
+        "Remove `citations` from user-side text blocks."
+      ],
+      "matrix": {
+        "cause": "API version 2026-10-21 (default in the new major SDKs) removed `temperature`, `top_p` and `top_k`.",
+        "fix": "Remove the three parameters, or send `anthropic-version: 2023-06-01` for that request."
+      },
+      "minimal_example": "curl https://api.anthropic.com/v1/messages \\\n  -H \"x-api-key: $ANTHROPIC_API_KEY\" -H \"anthropic-version: 2026-10-21\" -H \"content-type: application/json\" \\\n  -d '{\"model\":\"claude-opus-5-5\",\"max_tokens\":64,\"temperature\":0.2,\"messages\":[{\"role\":\"user\",\"content\":\"hi\"}]}'\n# -> 400 invalid_request_error; remove \"temperature\" and it succeeds",
+      "sources": [
+        {
+          "title": "Migrating to API version 2026-10-21",
+          "url": "https://platform.claude.com/docs/en/api/migration-2026-10-21"
+        },
+        {
+          "title": "Claude Platform release notes",
+          "url": "https://platform.claude.com/docs/en/release-notes/overview"
+        }
+      ],
+      "related_slugs": [
+        "anthropic-sdk-major-versions-2026-10-21-breaking-changes",
+        "claude-sonnet-4-5-retired-404-not-found-error"
+      ],
+      "url": "https://informai.vercel.app/claude-api-temperature-400-api-version-2026-10-21/",
+      "markdown_url": "https://informai.vercel.app/claude-api-temperature-400-api-version-2026-10-21.md",
+      "json_url": "https://informai.vercel.app/json/claude-api-temperature-400-api-version-2026-10-21.json"
+    },
+    {
+      "slug": "claude-opus-4-8-fast-mode-removed-speed-fast-error",
+      "topic": "llm-api",
+      "category": "error",
+      "query_title": "Claude Opus 4.8 speed: \"fast\" returns an error after 2026-11-30",
+      "direct_answer": "Anthropic removed fast mode for Claude Opus 4.8 on 2026-11-30, so requests to `claude-opus-4-8` with `speed: \"fast\"` now return an error. Opus 4.8 itself still works without `speed`. To keep fast mode, switch to `claude-opus-5-5`, where fast mode no longer needs a beta header.",
+      "last_verified": "2026-12-05",
+      "verification_method": "documentation",
+      "reported_since": "2026-11",
+      "status": "breaking_change",
+      "scope": {
+        "target": "Messages API requests and Managed Agents configs using fast mode on Opus 4.8",
+        "versions": "Claude API (first party), from 2026-11-30",
+        "environment": "From Anthropic's release notes and fast mode docs; not sent live"
+      },
+      "facts_table": [
+        {
+          "parameter": "Removal date",
+          "value": "2026-11-30",
+          "notes": "Deprecated earlier with this date announced."
+        },
+        {
+          "parameter": "Still available",
+          "value": "`claude-opus-4-8` without `speed`",
+          "notes": "Active, retirement not before 2027-05-28."
+        },
+        {
+          "parameter": "Fast mode on Opus 5.5",
+          "value": "No beta header needed",
+          "notes": "Out of research preview; default fast-mode rate limit in Start, Build and Scale tiers."
+        },
+        {
+          "parameter": "Opus 5 fast mode",
+          "value": "Research preview",
+          "notes": "Still needs the `fast-mode-2026-02-01` header."
+        },
+        {
+          "parameter": "Fast mode rate limit errors",
+          "value": "429 with `retry-after`",
+          "notes": "Separate limit from standard requests."
+        }
+      ],
+      "works_when": [
+        "Opus 4.8 requests omit `speed`.",
+        "Fast-mode requests target `claude-opus-5-5`."
+      ],
+      "fails_when": [
+        "Managed Agents with `speed: \"fast\"` on Opus 4.8 need a new agent version without `speed`.",
+        "Exact error type and message were not captured in a live request."
+      ],
+      "sub_queries": [
+        {
+          "query": "claude opus 4.8 fast mode error",
+          "answer": "Fast mode for Opus 4.8 was removed on 2026-11-30. Remove `speed` or move to `claude-opus-5-5`."
+        },
+        {
+          "query": "Does Opus 5.5 fast mode need a beta header?",
+          "answer": "No. Fast mode on Claude Opus 5.5 is out of research preview; requests that still send the header keep working."
+        }
+      ],
+      "avoid": [
+        {
+          "approach": "Falling back silently to standard speed on error",
+          "symptom": "Latency jumps without alerting",
+          "alternative": "Move fast-mode traffic to Opus 5.5 deliberately and monitor latency."
+        }
+      ],
+      "steps_or_fix": [
+        "Search for `speed` in requests to `claude-opus-4-8`.",
+        "Remove `speed`, or change the model to `claude-opus-5-5`.",
+        "For Managed Agents, update the agent model object without `speed`."
+      ],
+      "matrix": {
+        "cause": "Fast mode for Claude Opus 4.8 was removed on 2026-11-30.",
+        "fix": "Drop `speed` to stay on Opus 4.8, or use `claude-opus-5-5` with `speed: \"fast\"`."
+      },
+      "minimal_example": "# before (now an error)\n{\"model\": \"claude-opus-4-8\", \"speed\": \"fast\", ...}\n# after\n{\"model\": \"claude-opus-5-5\", \"speed\": \"fast\", ...}",
+      "sources": [
+        {
+          "title": "Claude Platform release notes",
+          "url": "https://platform.claude.com/docs/en/release-notes/overview"
+        },
+        {
+          "title": "Fast mode",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/fast-mode"
+        }
+      ],
+      "related_slugs": [
+        "claude-sonnet-4-5-retired-404-not-found-error",
+        "claude-opus-5-vs-opus-5-5-breaking-changes"
+      ],
+      "url": "https://informai.vercel.app/claude-opus-4-8-fast-mode-removed-speed-fast-error/",
+      "markdown_url": "https://informai.vercel.app/claude-opus-4-8-fast-mode-removed-speed-fast-error.md",
+      "json_url": "https://informai.vercel.app/json/claude-opus-4-8-fast-mode-removed-speed-fast-error.json"
     },
     {
       "slug": "claude-opus-5-vs-opus-5-5-breaking-changes",
@@ -873,6 +1783,9 @@
       "query_title": "Claude Opus 5 to Opus 5.5: what breaks when you switch the model ID",
       "direct_answer": "Switching from `claude-opus-5` to `claude-opus-5-5` breaks four things: disabled thinking returns 400 at every effort level, forced `tool_choice` `any`/`tool` returns 400, `computer_20251124` is rejected on the Claude API and Google Cloud, and thinking blocks are bound to the model and conversation. Default effort also drops from `high` to `medium`.",
       "last_verified": "2026-12-05",
+      "verification_method": "documentation",
+      "reported_since": "2026-09",
+      "status": "breaking_change",
       "scope": {
         "target": "Anthropic Messages API requests moving from `claude-opus-5` to `claude-opus-5-5`",
         "versions": "Claude Opus 5 and Claude Opus 5.5 as documented on 2026-12-05",
@@ -1010,10 +1923,302 @@
       ],
       "related_slugs": [
         "claude-api-stop-reason-max-tokens-truncated-output",
-        "claude-api-429-rate-limit-error-vs-529-overloaded-error"
+        "claude-api-429-rate-limit-error-vs-529-overloaded-error",
+        "claude-opus-4-8-fast-mode-removed-speed-fast-error",
+        "anthropic-sdk-major-versions-2026-10-21-breaking-changes"
       ],
       "url": "https://informai.vercel.app/claude-opus-5-vs-opus-5-5-breaking-changes/",
-      "markdown_url": "https://informai.vercel.app/claude-opus-5-vs-opus-5-5-breaking-changes.md"
+      "markdown_url": "https://informai.vercel.app/claude-opus-5-vs-opus-5-5-breaking-changes.md",
+      "json_url": "https://informai.vercel.app/json/claude-opus-5-vs-opus-5-5-breaking-changes.json"
+    },
+    {
+      "slug": "claude-sonnet-4-5-retired-404-not-found-error",
+      "topic": "llm-api",
+      "category": "error",
+      "query_title": "claude-sonnet-4-5 returns 404 not_found_error: model retired on 2026-11-30",
+      "direct_answer": "Anthropic retired Claude Sonnet 4.5 (`claude-sonnet-4-5-20250929` and `claude-sonnet-4-5`) on the Claude API on 2026-11-30, so requests now return 404 `not_found_error`. Switch the model ID to `claude-sonnet-5-5`, the recommended replacement. Claude Opus 4.5 is deprecated and retires on 2027-01-22.",
+      "last_verified": "2026-12-05",
+      "verification_method": "documentation",
+      "reported_since": "2026-11",
+      "status": "breaking_change",
+      "scope": {
+        "target": "Claude API Messages requests naming retired models",
+        "versions": "Claude API (first party); Amazon Bedrock bedrock-runtime keeps Sonnet 4.5 per the model table",
+        "environment": "From Anthropic's model deprecations page and release notes, checked 2026-12-05; not sent live"
+      },
+      "facts_table": [
+        {
+          "parameter": "Retired 2026-11-30",
+          "value": "`claude-sonnet-4-5-20250929`, `claude-sonnet-4-5`",
+          "notes": "Deprecated 2026-09-30."
+        },
+        {
+          "parameter": "Error after retirement",
+          "value": "404 `not_found_error`",
+          "notes": "Messages API."
+        },
+        {
+          "parameter": "Recommended replacement",
+          "value": "`claude-sonnet-5-5`",
+          "notes": "1M context, 128K max output."
+        },
+        {
+          "parameter": "Next retirement",
+          "value": "`claude-opus-4-5-20251101` on 2027-01-22",
+          "notes": "Deprecated 2026-11-23; replacement Claude Opus 5.5."
+        },
+        {
+          "parameter": "Already retired",
+          "value": "Sonnet 4 and Opus 4 (2026-06-15), Opus 4.1 (2026-08-05)",
+          "notes": "Same 404 behavior."
+        }
+      ],
+      "works_when": [
+        "The request names an active model from the model table.",
+        "Model IDs live in configuration so a retirement is a config change."
+      ],
+      "fails_when": [
+        "Hard-coded model IDs in long-running jobs or saved agent configs.",
+        "Other platforms keep their own retirement dates: check the deprecations page per platform.",
+        "Prompts tuned for Sonnet 4.5 may behave differently on Sonnet 5.5; migration differences are not covered here."
+      ],
+      "sub_queries": [
+        {
+          "query": "claude sonnet 4.5 not found error",
+          "answer": "Sonnet 4.5 was retired on the Claude API on 2026-11-30; requests return 404 `not_found_error`. Use `claude-sonnet-5-5`."
+        },
+        {
+          "query": "When does Claude Opus 4.5 retire?",
+          "answer": "On 2027-01-22 on the Claude API. It was deprecated on 2026-11-23; migrate to Claude Opus 5.5."
+        }
+      ],
+      "avoid": [
+        {
+          "approach": "Retrying 404 from a retired model",
+          "symptom": "Every retry fails the same way",
+          "alternative": "Change the model ID; 404 here is not transient."
+        }
+      ],
+      "steps_or_fix": [
+        "Search code and config for `claude-sonnet-4-5`.",
+        "Replace with `claude-sonnet-5-5`.",
+        "Run your evaluation set on the new model.",
+        "Search for `claude-opus-4-5` before 2027-01-22."
+      ],
+      "matrix": {
+        "cause": "The requested model was retired on 2026-11-30 (Claude Sonnet 4.5).",
+        "fix": "Use `claude-sonnet-5-5`; keep model IDs in config and watch the deprecations page."
+      },
+      "minimal_example": "grep -rnE \"claude-(sonnet|opus)-4-5\" --include=\"*.{py,ts,js,json,yaml,yml,env}\" .",
+      "sources": [
+        {
+          "title": "Model deprecations",
+          "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+        },
+        {
+          "title": "Claude Platform release notes",
+          "url": "https://platform.claude.com/docs/en/release-notes/overview"
+        }
+      ],
+      "related_slugs": [
+        "claude-opus-4-8-fast-mode-removed-speed-fast-error",
+        "claude-opus-5-vs-opus-5-5-breaking-changes"
+      ],
+      "url": "https://informai.vercel.app/claude-sonnet-4-5-retired-404-not-found-error/",
+      "markdown_url": "https://informai.vercel.app/claude-sonnet-4-5-retired-404-not-found-error.md",
+      "json_url": "https://informai.vercel.app/json/claude-sonnet-4-5-retired-404-not-found-error.json"
+    },
+    {
+      "slug": "claude-thinking-block-bound-to-different-conversation",
+      "topic": "llm-api",
+      "category": "error",
+      "query_title": "Claude API: Invalid signature in thinking block, bound to a different conversation",
+      "direct_answer": "This 400 `invalid_request_error` means a thinking block you sent back failed the prefix check: `system`, `tools` or earlier messages changed since the model produced it. Since Claude Fable 5.2 (2026-11-09) it fails on every account. Strip that block and later thinking blocks, or send the `thinking-binding-controls-2026-08-01` beta header with `prefix_mismatch_behavior: \"drop_block\"`.",
+      "last_verified": "2026-12-05",
+      "verification_method": "documentation",
+      "reported_since": "2026-11",
+      "status": "workaround_verified",
+      "scope": {
+        "target": "Multi-turn and tool-use requests that resend thinking blocks",
+        "versions": "Claude Fable 5.2 and Mythos 5.2 (fail on every account with the setting unset); other models per the preserved-thinking docs",
+        "environment": "From Anthropic's error reference and release notes; not sent live"
+      },
+      "facts_table": [
+        {
+          "parameter": "Error text",
+          "value": "`messages.{i}.content.{j}: Invalid signature in thinking block. The block is bound to a different conversation.`",
+          "notes": "Position of the first failing block."
+        },
+        {
+          "parameter": "Cause",
+          "value": "History before the block changed",
+          "notes": "Edited `system`, `tools`, or earlier messages."
+        },
+        {
+          "parameter": "Retry with same history",
+          "value": "Fails again",
+          "notes": "Fixing code does not repair this conversation."
+        },
+        {
+          "parameter": "Option 1",
+          "value": "Strip the named block and all later `thinking`/`redacted_thinking` blocks",
+          "notes": "Leave them out of later requests."
+        },
+        {
+          "parameter": "Option 2",
+          "value": "Header `thinking-binding-controls-2026-08-01` + `thinking.block_binding.prefix_mismatch_behavior: \"drop_block\"`",
+          "notes": "On every later request of the conversation; on Sonnet 5.5 and Haiku 5.5 only with adaptive thinking."
+        }
+      ],
+      "works_when": [
+        "History is append-only: earlier turns, `system` and `tools` are sent unchanged.",
+        "Every `thinking` and `redacted_thinking` block is passed back exactly as received."
+      ],
+      "fails_when": [
+        "Context trimming or summarizing that rewrites earlier turns.",
+        "Switching models mid-conversation: other models drop these thinking blocks.",
+        "Filtering content blocks by type and losing `redacted_thinking`."
+      ],
+      "sub_queries": [
+        {
+          "query": "thinking block bound to a different conversation fix",
+          "answer": "Strip the named thinking block and all later ones, or set `prefix_mismatch_behavior: \"drop_block\"` with the `thinking-binding-controls-2026-08-01` header."
+        },
+        {
+          "query": "Why does retrying not fix invalid thinking signature?",
+          "answer": "The edited history is still in the conversation. The same request fails until the blocks are stripped or dropped."
+        }
+      ],
+      "avoid": [
+        {
+          "approach": "Editing earlier messages to save tokens",
+          "symptom": "400 on the next request that resends thinking",
+          "alternative": "Use server-side compaction or start a new conversation."
+        },
+        {
+          "approach": "Retrying the same payload",
+          "symptom": "Same 400 every time",
+          "alternative": "Strip or drop the blocks first."
+        }
+      ],
+      "steps_or_fix": [
+        "Read `{i}` and `{j}` from the error to find the first failing block.",
+        "Remove that block and every later `thinking`/`redacted_thinking` block; retry.",
+        "Or add the beta header and `drop_block` to this and later requests.",
+        "Make history append-only for new conversations."
+      ],
+      "matrix": {
+        "cause": "A resent thinking block fails the prefix check because `system`, `tools` or earlier messages changed.",
+        "fix": "Strip that and later thinking blocks, or use `prefix_mismatch_behavior: \"drop_block\"` with the binding beta header."
+      },
+      "minimal_example": "{\n  \"model\": \"claude-fable-5-2\",\n  \"thinking\": {\"type\": \"adaptive\", \"block_binding\": {\"prefix_mismatch_behavior\": \"drop_block\"}},\n  \"messages\": [...]\n}\n# with header: anthropic-beta: thinking-binding-controls-2026-08-01",
+      "sources": [
+        {
+          "title": "Anthropic API errors: thinking block bound to a different conversation",
+          "url": "https://platform.claude.com/docs/en/api/errors"
+        },
+        {
+          "title": "Claude Platform release notes",
+          "url": "https://platform.claude.com/docs/en/release-notes/overview"
+        }
+      ],
+      "related_slugs": [
+        "claude-api-temperature-400-api-version-2026-10-21",
+        "anthropic-sdk-major-versions-2026-10-21-breaking-changes"
+      ],
+      "url": "https://informai.vercel.app/claude-thinking-block-bound-to-different-conversation/",
+      "markdown_url": "https://informai.vercel.app/claude-thinking-block-bound-to-different-conversation.md",
+      "json_url": "https://informai.vercel.app/json/claude-thinking-block-bound-to-different-conversation.json"
+    },
+    {
+      "slug": "assert-deepstrictequal-rangeerror-self-referencing-cause",
+      "topic": "nodejs",
+      "category": "error",
+      "query_title": "assert.deepStrictEqual throws RangeError: Maximum call stack size exceeded on Error.cause",
+      "direct_answer": "When `assert.deepStrictEqual` compares two unequal Errors and one has a `cause` that refers back to itself, Node.js throws `RangeError: Maximum call stack size exceeded` instead of an `AssertionError`. Reproduced on Node.js 26.14.0; the bug is open. Compare `name` and `message` instead, or remove the self-reference first.",
+      "last_verified": "2026-12-05",
+      "verification_method": "reproduced",
+      "reported_since": "2026-11",
+      "status": "active_bug",
+      "scope": {
+        "target": "`node:assert` deepStrictEqual / deepEqual on Error objects",
+        "versions": "Reported on 24.22.2, 26.13.0, 26.13.1; reproduced on 26.14.0",
+        "environment": "macOS (Darwin 25), Node.js 26.14.0"
+      },
+      "facts_table": [
+        {
+          "parameter": "Thrown error",
+          "value": "`RangeError`, `code` undefined",
+          "notes": "Not `instanceof assert.AssertionError`."
+        },
+        {
+          "parameter": "Trigger",
+          "value": "`err.cause = err` and values differ",
+          "notes": "Equal values with a self-cause pass."
+        },
+        {
+          "parameter": "Location",
+          "value": "`copyError` in lib/internal/assert/assertion_error.js",
+          "notes": "Recursion while building the failure message."
+        },
+        {
+          "parameter": "Status",
+          "value": "Open (nodejs/node#67572)",
+          "notes": "No fixed release as of 2026-12-05."
+        }
+      ],
+      "works_when": [
+        "The two values are deep-equal: the assertion passes without recursion (verified).",
+        "Only plain fields are compared, such as `{ name, message }`."
+      ],
+      "fails_when": [
+        "Test runners report a RangeError instead of a diff, hiding the real mismatch.",
+        "Errors with indirect cycles (`a.cause = b; b.cause = a`) were not tested.",
+        "Node.js 22.x was not tested."
+      ],
+      "sub_queries": [
+        {
+          "query": "deepStrictEqual Maximum call stack size exceeded",
+          "answer": "Caused by an Error whose `cause` points to itself when the comparison fails. Compare `name` and `message` instead."
+        },
+        {
+          "query": "Is the assert RangeError fixed in Node 26.14.0?",
+          "answer": "No. It reproduces on 26.14.0; nodejs/node#67572 is open."
+        }
+      ],
+      "avoid": [
+        {
+          "approach": "Comparing whole Error objects that carry cyclic `cause` chains",
+          "symptom": "RangeError instead of an assertion diff",
+          "alternative": "Compare selected fields: `assert.deepStrictEqual({name: e.name, message: e.message}, expected)`."
+        }
+      ],
+      "steps_or_fix": [
+        "Find Errors with `e.cause === e` in the failing test.",
+        "Compare `{ name, message }` or use `assert.throws` with a validation object.",
+        "Or delete the self-reference before asserting: `delete e.cause`."
+      ],
+      "matrix": {
+        "cause": "Error with `cause` referencing itself makes assertion-message formatting recurse when the values differ.",
+        "fix": "Compare `{ name, message }` instead of whole Errors, or remove the self-referencing `cause`."
+      },
+      "minimal_example": "const assert = require('node:assert');\nconst a = new Error('a'); a.cause = a;\ntry { assert.deepStrictEqual(a, new Error('b')); }\ncatch (e) { console.log(e.name); }   // RangeError on 26.14.0, expected AssertionError",
+      "sources": [
+        {
+          "title": "nodejs/node#67572",
+          "url": "https://github.com/nodejs/node/issues/67572"
+        },
+        {
+          "title": "Node.js assert.deepStrictEqual",
+          "url": "https://nodejs.org/api/assert.html#assertdeepstrictequalactual-expected-message"
+        }
+      ],
+      "related_slugs": [
+        "nodejs-november-2026-security-release-versions"
+      ],
+      "url": "https://informai.vercel.app/assert-deepstrictequal-rangeerror-self-referencing-cause/",
+      "markdown_url": "https://informai.vercel.app/assert-deepstrictequal-rangeerror-self-referencing-cause.md",
+      "json_url": "https://informai.vercel.app/json/assert-deepstrictequal-rangeerror-self-referencing-cause.json"
     },
     {
       "slug": "cannot-use-import-statement-outside-a-module",
@@ -1022,6 +2227,8 @@
       "query_title": "SyntaxError: Cannot use import statement outside a module",
       "direct_answer": "Node.js parsed the file as CommonJS, where `import` is not allowed. Since Node.js 22.7.0 and 20.19.0, a `.js` file with no \"type\" in package.json is re-parsed as ESM automatically, so the error now appears when the file is `.cjs`, the package says \"type\": \"commonjs\", or detection is disabled. Rename to `.mjs` or set \"type\": \"module\".",
       "last_verified": "2026-12-05",
+      "verification_method": "reproduced",
+      "status": "workaround_verified",
       "scope": {
         "target": "`import` statements in files Node.js loads as CommonJS",
         "versions": "Behavior reproduced on Node.js 26.14.0; version boundaries from the Node.js changelog",
@@ -1117,7 +2324,8 @@
         "dirname-is-not-defined-in-es-module-scope"
       ],
       "url": "https://informai.vercel.app/cannot-use-import-statement-outside-a-module/",
-      "markdown_url": "https://informai.vercel.app/cannot-use-import-statement-outside-a-module.md"
+      "markdown_url": "https://informai.vercel.app/cannot-use-import-statement-outside-a-module.md",
+      "json_url": "https://informai.vercel.app/json/cannot-use-import-statement-outside-a-module.json"
     },
     {
       "slug": "dirname-is-not-defined-in-es-module-scope",
@@ -1126,6 +2334,8 @@
       "query_title": "ReferenceError: __dirname is not defined in ES module scope",
       "direct_answer": "ES modules do not have the CommonJS variables `__dirname` and `__filename`. On Node.js 20.11.0+ and 21.2.0+ use `import.meta.dirname` and `import.meta.filename`. On older versions compute them with `dirname(fileURLToPath(import.meta.url))`.",
       "last_verified": "2026-12-05",
+      "verification_method": "reproduced",
+      "status": "workaround_verified",
       "scope": {
         "target": "`.mjs` files and `.js` files in packages with \"type\": \"module\"",
         "versions": "Reproduced on Node.js 26.14.0; `import.meta.dirname` availability from the Node.js changelog",
@@ -1214,7 +2424,8 @@
         "cannot-use-import-statement-outside-a-module"
       ],
       "url": "https://informai.vercel.app/dirname-is-not-defined-in-es-module-scope/",
-      "markdown_url": "https://informai.vercel.app/dirname-is-not-defined-in-es-module-scope.md"
+      "markdown_url": "https://informai.vercel.app/dirname-is-not-defined-in-es-module-scope.md",
+      "json_url": "https://informai.vercel.app/json/dirname-is-not-defined-in-es-module-scope.json"
     },
     {
       "slug": "eaddrinuse-address-already-in-use",
@@ -1223,6 +2434,8 @@
       "query_title": "Error: listen EADDRINUSE: address already in use :::3000",
       "direct_answer": "Another process is already listening on that port, so the operating system refuses Node.js `listen()`. Find the process with `lsof -nP -iTCP:3000 -sTCP:LISTEN` (macOS/Linux) and stop it, or start your server on a different port. Without an `error` handler on the server, Node.js throws and the process exits.",
       "last_verified": "2026-12-05",
+      "verification_method": "reproduced",
+      "status": "workaround_verified",
       "scope": {
         "target": "`server.listen()` in node:http / node:net and frameworks built on them",
         "versions": "Reproduced on Node.js 26.14.0",
@@ -1314,7 +2527,8 @@
       },
       "related_slugs": [],
       "url": "https://informai.vercel.app/eaddrinuse-address-already-in-use/",
-      "markdown_url": "https://informai.vercel.app/eaddrinuse-address-already-in-use.md"
+      "markdown_url": "https://informai.vercel.app/eaddrinuse-address-already-in-use.md",
+      "json_url": "https://informai.vercel.app/json/eaddrinuse-address-already-in-use.json"
     },
     {
       "slug": "err-require-esm-require-of-es-module-not-supported",
@@ -1323,6 +2537,8 @@
       "query_title": "Error [ERR_REQUIRE_ESM]: require() of ES Module not supported",
       "direct_answer": "Since Node.js 22.12.0 and 20.19.0, `require()` loads synchronous ES modules by default, so ERR_REQUIRE_ESM now appears mainly on older Node versions or with `--no-experimental-require-module`. An ES module graph containing top-level await throws ERR_REQUIRE_ASYNC_MODULE instead. Fix it by upgrading Node, using `await import()`, or converting the caller to ESM.",
       "last_verified": "2026-12-05",
+      "verification_method": "reproduced",
+      "status": "workaround_verified",
       "scope": {
         "target": "CommonJS code calling `require()` on an ES module (.mjs or package with \"type\": \"module\")",
         "versions": "Node.js 18–26; behavior reproduced on Node.js 26.14.0 only",
@@ -1413,7 +2629,136 @@
         "dirname-is-not-defined-in-es-module-scope"
       ],
       "url": "https://informai.vercel.app/err-require-esm-require-of-es-module-not-supported/",
-      "markdown_url": "https://informai.vercel.app/err-require-esm-require-of-es-module-not-supported.md"
+      "markdown_url": "https://informai.vercel.app/err-require-esm-require-of-es-module-not-supported.md",
+      "json_url": "https://informai.vercel.app/json/err-require-esm-require-of-es-module-not-supported.json"
+    },
+    {
+      "slug": "nodejs-26-to-27-alpha-breaking-changes",
+      "topic": "nodejs",
+      "category": "changelog",
+      "query_title": "Node.js 26 to 27 alpha: what breaks (V8 15.6, heap limit, OpenSSL)",
+      "direct_answer": "Node.js 27.0.0-alpha (from 2026-10-29) updates V8 to 15.6, counts Buffer and ArrayBuffer memory toward a new default heap limit, and changes the structuredClone and v8.serialize format so older releases cannot read it. It also moves to OpenSSL 4.1 and removes engine and bundled FIPS support. Set `--max-old-space-size` explicitly before testing.",
+      "last_verified": "2026-12-05",
+      "verification_method": "documentation",
+      "reported_since": "2026-10",
+      "status": "breaking_change",
+      "scope": {
+        "target": "Applications testing on the Node.js 27 alpha line",
+        "versions": "Node.js 26.x vs 27.0.0-alpha.0.0.0 and later alphas; 27.0.0 stable planned for 2027-04",
+        "environment": "From the 27.0.0-alpha.0.0.0 release notes; not run locally"
+      },
+      "facts_table": [
+        {
+          "parameter": "V8",
+          "value": "15.6.75.13 (26.x: 14.6)",
+          "notes": "Adds `Math.sumPrecise()`, `Iterator.zip()`, `Iterator.prototype.join()`."
+        },
+        {
+          "parameter": "Bundled npm",
+          "value": "12.x",
+          "notes": "Dependency install scripts blocked by default."
+        },
+        {
+          "parameter": "Intel macOS",
+          "value": "Experimental",
+          "notes": "Downgraded support tier."
+        }
+      ],
+      "works_when": [
+        "`--max-old-space-size` is set explicitly in production start scripts.",
+        "Serialized data is only read by the same Node.js major."
+      ],
+      "fails_when": [
+        "Worker or IPC peers on Node 26 read `v8.serialize()` output produced on 27.",
+        "Code relying on `error.stack` found through the prototype chain.",
+        "Builds that link an OpenSSL older than 3, or use OpenSSL engines."
+      ],
+      "sub_queries": [
+        {
+          "query": "Node 27 default heap size",
+          "answer": "Half of physical memory, clamped between 256 MB and 4 GB, with Buffer and ArrayBuffer memory counted, when `--max-old-space-size` is unset."
+        },
+        {
+          "query": "Node 27 structuredClone format change",
+          "answer": "27 writes a new format for `v8.serialize()`, `structuredClone()` and `postMessage()` that older Node.js releases cannot read."
+        }
+      ],
+      "avoid": [
+        {
+          "approach": "Relying on the default heap limit",
+          "symptom": "OOM after upgrading buffer-heavy services",
+          "alternative": "Set `--max-old-space-size` to a tested value."
+        },
+        {
+          "approach": "Mixing Node 26 and 27 workers that share v8-serialized messages",
+          "symptom": "Deserialization errors",
+          "alternative": "Run one major per cluster or use JSON."
+        }
+      ],
+      "steps_or_fix": [
+        "Run the test suite on the 27 alpha in a separate CI job.",
+        "Set `--max-old-space-size` explicitly.",
+        "Rename `--experimental-wasm-*` flags to `--wasm-*`.",
+        "Replace OpenSSL engine usage with providers."
+      ],
+      "changes": [
+        {
+          "area": "Default heap limit",
+          "before": "V8 default; Buffer/ArrayBuffer memory not counted",
+          "after": "Half of physical memory, clamped 256 MB to 4 GB; Buffer/ArrayBuffer counted",
+          "breaks": "Out-of-memory crashes in buffer-heavy services",
+          "fix": "Set `--max-old-space-size` explicitly."
+        },
+        {
+          "area": "Serialization",
+          "before": "26.x format",
+          "after": "New format for `v8.serialize()`, `structuredClone()`, `postMessage()`",
+          "breaks": "Older Node.js cannot deserialize",
+          "fix": "Do not persist or exchange v8-serialized data across majors."
+        },
+        {
+          "area": "Compile cache",
+          "before": "Changes on V8 version bumps",
+          "after": "Changes on every V8 patch",
+          "breaks": "Cache invalidated after patch upgrades",
+          "fix": "Regenerate caches on deploy."
+        },
+        {
+          "area": "OpenSSL",
+          "before": "OpenSSL 3.x, engines and bundled FIPS available",
+          "after": "OpenSSL 4.1; engines and bundled FIPS provider removed; OpenSSL 3+ required",
+          "breaks": "Engine-based crypto setups fail",
+          "fix": "Use OpenSSL providers."
+        },
+        {
+          "area": "WebAssembly flags",
+          "before": "`--experimental-wasm-<name>`",
+          "after": "`--wasm-<name>`; asm.js no longer compiled to Wasm",
+          "breaks": "Unknown-flag startup errors",
+          "fix": "Rename the flags."
+        },
+        {
+          "area": "Crypto deprecations",
+          "before": "DEP0093, DEP0198, DEP0203, DEP0204 deprecated",
+          "after": "End-of-Life (removed)",
+          "breaks": "Calls to removed APIs throw",
+          "fix": "Migrate per the deprecation notes."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Node.js 27.0.0-alpha.0.0.0 release notes",
+          "url": "https://nodejs.org/en/blog/release/v27.0.0-alpha.0.0.0"
+        }
+      ],
+      "related_slugs": [
+        "nvm-install-node-installs-27-alpha",
+        "npm-12-install-scripts-blocked-allowscripts",
+        "nodejs-es-module-loading-changes-by-version"
+      ],
+      "url": "https://informai.vercel.app/nodejs-26-to-27-alpha-breaking-changes/",
+      "markdown_url": "https://informai.vercel.app/nodejs-26-to-27-alpha-breaking-changes.md",
+      "json_url": "https://informai.vercel.app/json/nodejs-26-to-27-alpha-breaking-changes.json"
     },
     {
       "slug": "nodejs-es-module-loading-changes-by-version",
@@ -1422,6 +2767,9 @@
       "query_title": "Node.js 18 vs 20 vs 22 vs 26: what changed in ES module loading",
       "direct_answer": "Node.js 22.12.0 and 20.19.0 made `require()` of synchronous ES modules work by default, and 22.7.0 / 20.19.0 run `.js` files containing `import` as ESM without \"type\": \"module\". `import.meta.dirname` exists from 20.11.0. Node.js 18 has none of these, so code written on 22+ can fail on older servers.",
       "last_verified": "2026-12-05",
+      "verification_method": "mixed",
+      "reported_since": "2024-12",
+      "status": "breaking_change",
       "scope": {
         "target": "CommonJS/ESM interop in the plain `node` runtime",
         "versions": "Node.js 18–26; behavior reproduced on 26.14.0, version boundaries from the Node.js changelogs",
@@ -1540,10 +2888,326 @@
       "related_slugs": [
         "err-require-esm-require-of-es-module-not-supported",
         "cannot-use-import-statement-outside-a-module",
-        "dirname-is-not-defined-in-es-module-scope"
+        "dirname-is-not-defined-in-es-module-scope",
+        "nodejs-26-to-27-alpha-breaking-changes"
       ],
       "url": "https://informai.vercel.app/nodejs-es-module-loading-changes-by-version/",
-      "markdown_url": "https://informai.vercel.app/nodejs-es-module-loading-changes-by-version.md"
+      "markdown_url": "https://informai.vercel.app/nodejs-es-module-loading-changes-by-version.md",
+      "json_url": "https://informai.vercel.app/json/nodejs-es-module-loading-changes-by-version.json"
+    },
+    {
+      "slug": "nodejs-november-2026-security-release-versions",
+      "topic": "nodejs",
+      "category": "procedure",
+      "query_title": "Node.js November 2026 security release: which versions to upgrade to?",
+      "direct_answer": "Upgrade to Node.js 26.13.1, 24.22.3 or 22.23.5 (released 2026-11-10/11) or later; 26.14.0 also includes the fixes. They patch 16 CVEs: 7 high, 6 medium and 3 low, mostly in HTTP/2, HTTPS/TLS and undici. End-of-life lines get no fix.",
+      "last_verified": "2026-12-05",
+      "verification_method": "mixed",
+      "reported_since": "2026-11",
+      "status": "resolved",
+      "scope": {
+        "target": "Node.js servers and tools on the 22.x, 24.x and 26.x lines",
+        "versions": "Fixed: 26.13.1, 24.22.3, 22.23.5 and later; 11 CVEs affect 22/24/26, 5 affect only 24/26",
+        "environment": "CVE counts and versions from the Node.js security blog and dist/index.json (security: true), checked 2026-12-05"
+      },
+      "facts_table": [
+        {
+          "parameter": "Fixed versions",
+          "value": "26.13.1, 24.22.3, 22.23.5",
+          "notes": "index.json flags them `security: true`."
+        },
+        {
+          "parameter": "CVE count",
+          "value": "16 (7 high, 6 medium, 3 low)",
+          "notes": "Counted from the advisory headings."
+        },
+        {
+          "parameter": "CVE-2026-123864 (high)",
+          "value": "HTTPS heap memory leak into request body",
+          "notes": "Needs `res.flushHeaders()` before body end, then `res.end(chunk)`; plain `node:http` not affected."
+        },
+        {
+          "parameter": "CVE-2026-123863 (high)",
+          "value": "HTTP/2 remote abort (assertion)",
+          "notes": "Default http2 server that responds before the request body ends."
+        },
+        {
+          "parameter": "Dependency updates",
+          "value": "llhttp (22/24/26), undici (24/26), sqlite (22/24)",
+          "notes": "Bundled."
+        },
+        {
+          "parameter": "Later release",
+          "value": "26.14.0 (2026-11-30)",
+          "notes": "Includes the 26.13.1 fixes."
+        }
+      ],
+      "works_when": [
+        "`node -v` shows a fixed version or later on its line.",
+        "Docker images are rebuilt from updated base tags."
+      ],
+      "fails_when": [
+        "Node.js 25.x and older end-of-life lines are affected and unpatched.",
+        "Pinned base images (`node:26.13.0`) stay vulnerable until the tag is bumped.",
+        "Applications bundling Node (Electron and similar) need their own updates; not covered here."
+      ],
+      "sub_queries": [
+        {
+          "query": "Is Node 26.13.0 vulnerable?",
+          "answer": "Yes. 26.13.0 predates the November 2026 security release; upgrade to 26.13.1 or 26.14.0."
+        },
+        {
+          "query": "Node.js CVE-2026-123864 affected versions",
+          "answer": "All active lines: 22.x, 24.x and 26.x before 22.23.5, 24.22.3 and 26.13.1."
+        }
+      ],
+      "avoid": [
+        {
+          "approach": "Pinning patch versions in Dockerfiles without updates",
+          "symptom": "Images stay on vulnerable 26.13.0",
+          "alternative": "Pin the major (`node:26`) or automate patch bumps."
+        }
+      ],
+      "steps_or_fix": [
+        "Run `node -v` on servers and in CI.",
+        "Upgrade to the fixed patch of your line (or 26.14.0).",
+        "Rebuild and redeploy containers.",
+        "Plan migration off any end-of-life line."
+      ],
+      "minimal_example": "node -e 'const [a,b,c]=process.versions.node.split(\".\").map(Number);const need={22:[23,5],24:[22,3],26:[13,1]}[a];console.log(need&&(b>need[0]||(b===need[0]&&c>=need[1]))?\"patched\":\"UPGRADE\",process.version)'",
+      "sources": [
+        {
+          "title": "Node.js: November 2026 security releases",
+          "url": "https://nodejs.org/en/blog/vulnerability/november-2026-security-releases"
+        },
+        {
+          "title": "Node.js release index",
+          "url": "https://nodejs.org/dist/index.json"
+        }
+      ],
+      "related_slugs": [
+        "assert-deepstrictequal-rangeerror-self-referencing-cause"
+      ],
+      "url": "https://informai.vercel.app/nodejs-november-2026-security-release-versions/",
+      "markdown_url": "https://informai.vercel.app/nodejs-november-2026-security-release-versions.md",
+      "json_url": "https://informai.vercel.app/json/nodejs-november-2026-security-release-versions.json"
+    },
+    {
+      "slug": "npm-12-install-scripts-blocked-allowscripts",
+      "topic": "nodejs",
+      "category": "error",
+      "query_title": "npm warn install-scripts: package had install scripts blocked (npm 12 allowScripts)",
+      "direct_answer": "npm 12 blocks dependency lifecycle scripts (preinstall, install, postinstall) unless the root package.json `allowScripts` policy covers them, so native modules can install without being built. npm 11.21.3 runs them and only warns. Run `npm install-scripts approve <pkg>`, then `npm rebuild`.",
+      "last_verified": "2026-12-05",
+      "verification_method": "reproduced",
+      "reported_since": "2026-07",
+      "status": "breaking_change",
+      "scope": {
+        "target": "`npm install` / `npm ci` with dependencies that have install scripts",
+        "versions": "npm 12.0.0+ (bundled with Node.js 27 alpha); compared with npm 11.21.3 (Node.js 26.14.0)",
+        "environment": "macOS, Node.js 26.14.0, local tarball dependency with a postinstall script"
+      },
+      "facts_table": [
+        {
+          "parameter": "npm 12 default",
+          "value": "Dependency install scripts blocked",
+          "notes": "Warning: \"had install scripts blocked because they are not covered by allowScripts\"."
+        },
+        {
+          "parameter": "npm 11.21.3",
+          "value": "Scripts run, warning only",
+          "notes": "\"has install scripts not yet covered by allowScripts\"."
+        },
+        {
+          "parameter": "Approve",
+          "value": "`npm install-scripts approve <pkg>` or `--all`",
+          "notes": "Writes `allowScripts` into package.json."
+        },
+        {
+          "parameter": "Run approved scripts",
+          "value": "`npm rebuild`",
+          "notes": "Approval alone does not run them (verified)."
+        },
+        {
+          "parameter": "Other npm 12 defaults",
+          "value": "`allow-git` and `allow-remote` = none",
+          "notes": "Git and remote tarball dependencies need opt-in."
+        },
+        {
+          "parameter": "npm 12 Node.js support",
+          "value": "^22.22.2, ^24.15.0, >=26.0.0",
+          "notes": "From the 12.0.0 release notes."
+        }
+      ],
+      "works_when": [
+        "`allowScripts` in the root package.json lists every dependency that needs its install script.",
+        "`npm rebuild` runs after approving."
+      ],
+      "fails_when": [
+        "Native addons (node-gyp, prebuild) install without their compiled binary and fail at `require()` time.",
+        "CI runs `npm ci` with npm 12 and a package.json without `allowScripts`.",
+        "The root package's own scripts are not blocked; only dependencies are."
+      ],
+      "sub_queries": [
+        {
+          "query": "npm install scripts blocked by default",
+          "answer": "Since npm 12.0.0, dependency lifecycle scripts run only when allowed by `allowScripts` in the root package.json."
+        },
+        {
+          "query": "npm install-scripts approve all",
+          "answer": "`npm install-scripts approve --all` approves every blocked package; run `npm rebuild` afterwards to execute the scripts."
+        },
+        {
+          "query": "postinstall not running npm 12",
+          "answer": "The dependency is not in `allowScripts`. Approve it with `npm install-scripts approve <pkg>`, then run `npm rebuild`."
+        }
+      ],
+      "avoid": [
+        {
+          "approach": "Approving every package with `--all` without review",
+          "symptom": "Install-time code from any dependency runs again",
+          "alternative": "Approve only packages that need a build step."
+        },
+        {
+          "approach": "Approving and expecting the next require() to work",
+          "symptom": "Native module still missing its binary",
+          "alternative": "Run `npm rebuild` after approval."
+        }
+      ],
+      "steps_or_fix": [
+        "Run `npm install-scripts ls` to see blocked packages.",
+        "Approve the ones that need it: `npm install-scripts approve <pkg>`.",
+        "Run `npm rebuild`.",
+        "Commit the `allowScripts` change in package.json."
+      ],
+      "matrix": {
+        "cause": "npm 12 blocks dependency install scripts not listed in the root `allowScripts` policy.",
+        "fix": "`npm install-scripts approve <pkg>`, then `npm rebuild`; commit the updated package.json."
+      },
+      "minimal_example": "npx -y npm@12 install            # warns: install scripts blocked\nnpx -y npm@12 install-scripts ls\nnpx -y npm@12 install-scripts approve <pkg>\nnpx -y npm@12 rebuild            # now the postinstall runs",
+      "sources": [
+        {
+          "title": "npm v12.0.0 release notes",
+          "url": "https://github.com/npm/cli/releases/tag/v12.0.0"
+        },
+        {
+          "title": "npm/cli releases",
+          "url": "https://github.com/npm/cli/releases"
+        }
+      ],
+      "related_slugs": [
+        "nvm-install-node-installs-27-alpha",
+        "nodejs-26-to-27-alpha-breaking-changes"
+      ],
+      "url": "https://informai.vercel.app/npm-12-install-scripts-blocked-allowscripts/",
+      "markdown_url": "https://informai.vercel.app/npm-12-install-scripts-blocked-allowscripts.md",
+      "json_url": "https://informai.vercel.app/json/npm-12-install-scripts-blocked-allowscripts.json"
+    },
+    {
+      "slug": "nvm-install-node-installs-27-alpha",
+      "topic": "nodejs",
+      "category": "procedure",
+      "query_title": "nvm install node or setup-node \"latest\" installs Node.js 27.0.0-alpha",
+      "direct_answer": "Node.js 27.0.0-alpha.0.0.0 (2026-10-29) became the first entry in nodejs.org/dist/index.json, so version managers resolving \"latest\" from that list installed the alpha. nvm 0.41.0 and n 12.0.0 now skip alphas; actions/setup-node fixed it on main. Pin `lts/*` or an exact major such as `26` in CI.",
+      "last_verified": "2026-12-05",
+      "verification_method": "mixed",
+      "reported_since": "2026-10",
+      "status": "resolved",
+      "scope": {
+        "target": "Node.js version managers and CI setup actions",
+        "versions": "Node.js 27.0.0-alpha.0.0.0 to alpha.0.2.0; nvm before 0.41.0, n before 12.0.0, setup-node releases before the fix",
+        "environment": "index.json and /latest/ checked live on 2026-12-05; version-manager fixes from nodejs/node#67135"
+      },
+      "facts_table": [
+        {
+          "parameter": "First entry in dist/index.json (2026-12-05)",
+          "value": "v27.0.0-alpha.0.2.0 (npm 12.2.3)",
+          "notes": "Checked live; `lts` is false for alpha entries."
+        },
+        {
+          "parameter": "nodejs.org/download/release/latest/",
+          "value": "v26.14.0",
+          "notes": "Highest non-prerelease version, checked live."
+        },
+        {
+          "parameter": "Active LTS",
+          "value": "26.x \"Lithium\" since 2026-10-28",
+          "notes": "26.13.0 was the first LTS release."
+        },
+        {
+          "parameter": "Fixed version managers",
+          "value": "nvm 0.41.0 (`node`), n 12.0.0 (`latest`), setup-node main",
+          "notes": "Resolve to the newest non-alpha release."
+        },
+        {
+          "parameter": "Next stable major",
+          "value": "Node.js 27.0.0, planned 2027-04",
+          "notes": "Alpha line until then."
+        }
+      ],
+      "works_when": [
+        "CI pins `node-version: lts/*` or an exact major like `26`.",
+        "The version manager is nvm 0.41.0+ or n 12.0.0+."
+      ],
+      "fails_when": [
+        "Custom scripts that take the first entry of `index.json` as \"latest\" still get the alpha.",
+        "Older setup-node versions with `node-version: latest` or `node` may resolve to the alpha.",
+        "Docker `node:latest` tag behavior was not checked here."
+      ],
+      "sub_queries": [
+        {
+          "query": "Why did CI install Node 27 alpha?",
+          "answer": "Its version manager treated the first `index.json` entry as latest, and that entry is the 27.0.0 alpha. Pin `lts/*` or `26`."
+        },
+        {
+          "query": "Node.js latest version December 2026",
+          "answer": "Newest non-prerelease: 26.14.0 (Active LTS). Newest prerelease: 27.0.0-alpha.0.2.0."
+        },
+        {
+          "query": "Is Node.js 27 alpha stable?",
+          "answer": "No. Alpha builds precede the 27.0.0 release planned for April 2027 and can change without semver guarantees."
+        }
+      ],
+      "avoid": [
+        {
+          "approach": "`node-version: latest` in CI",
+          "symptom": "Builds jump to an alpha with npm 12 and V8 15.6",
+          "alternative": "Use `lts/*` or an exact major."
+        },
+        {
+          "approach": "Taking `index.json[0]` as latest in scripts",
+          "symptom": "Alpha installed",
+          "alternative": "Filter out versions containing `-alpha`, or read nodejs.org/download/release/latest/."
+        }
+      ],
+      "steps_or_fix": [
+        "Run `node -v` in CI logs to see what was installed.",
+        "Set `node-version: lts/*` (setup-node) or `nvm install --lts`.",
+        "Update nvm to 0.41.0+ and n to 12.0.0+.",
+        "In custom scripts, skip entries whose version contains `-alpha`."
+      ],
+      "minimal_example": "curl -s https://nodejs.org/dist/index.json | node -e 'const v=JSON.parse(require(\"fs\").readFileSync(0));console.log(\"first:\",v[0].version);console.log(\"latest stable:\",v.find(x=>!x.version.includes(\"-\")).version)'",
+      "sources": [
+        {
+          "title": "nodejs/node#67135",
+          "url": "https://github.com/nodejs/node/issues/67135"
+        },
+        {
+          "title": "nodejs/node#67224",
+          "url": "https://github.com/nodejs/node/issues/67224"
+        },
+        {
+          "title": "Node.js release index",
+          "url": "https://nodejs.org/dist/index.json"
+        }
+      ],
+      "related_slugs": [
+        "nodejs-26-to-27-alpha-breaking-changes",
+        "npm-12-install-scripts-blocked-allowscripts"
+      ],
+      "url": "https://informai.vercel.app/nvm-install-node-installs-27-alpha/",
+      "markdown_url": "https://informai.vercel.app/nvm-install-node-installs-27-alpha.md",
+      "json_url": "https://informai.vercel.app/json/nvm-install-node-installs-27-alpha.json"
     },
     {
       "slug": "431-request-header-fields-too-large",
@@ -1552,6 +3216,9 @@
       "query_title": "431 Request Header Fields Too Large: causes and fix",
       "direct_answer": "HTTP 431 means the server refused the request because its headers exceed the server's size limit; the usual culprit is a large `Cookie` header. Node.js servers allow 16 KiB of headers by default (`http.maxHeaderSize` = 16384). Clear the cookies for the site, or raise the limit with `--max-http-header-size`.",
       "last_verified": "2026-12-05",
+      "verification_method": "measured",
+      "reported_since": "2012-04",
+      "status": "workaround_verified",
       "scope": {
         "target": "HTTP/1.1 servers, especially Node.js-based dev servers",
         "versions": "Node.js 26.14.0 measured; nginx and Apache defaults from their documentation",
@@ -1649,7 +3316,8 @@
         "browser-cookie-size-limit"
       ],
       "url": "https://informai.vercel.app/431-request-header-fields-too-large/",
-      "markdown_url": "https://informai.vercel.app/431-request-header-fields-too-large.md"
+      "markdown_url": "https://informai.vercel.app/431-request-header-fields-too-large.md",
+      "json_url": "https://informai.vercel.app/json/431-request-header-fields-too-large.json"
     },
     {
       "slug": "browser-cookie-size-limit",
@@ -1658,6 +3326,9 @@
       "query_title": "What is the maximum cookie size in a browser?",
       "direct_answer": "Chromium-based browsers reject a cookie whose name plus value exceeds 4096 bytes, counted in UTF-8; `document.cookie` drops it silently without an error. Each host keeps at most 180 cookies and evicts the oldest down to 150. Attribute values over 1024 bytes, such as a long `Path`, are ignored rather than rejected.",
       "last_verified": "2026-12-05",
+      "verification_method": "measured",
+      "reported_since": "2011-04",
+      "status": "workaround_verified",
       "scope": {
         "target": "HTTP cookies set through `document.cookie`",
         "versions": "Chromium 156 (Chrome/156.0.8078.129 engine); Firefox and Safari not measured",
@@ -1749,10 +3420,12 @@
         }
       ],
       "related_slugs": [
-        "431-request-header-fields-too-large"
+        "431-request-header-fields-too-large",
+        "chrome-ask-before-http-warning-default"
       ],
       "url": "https://informai.vercel.app/browser-cookie-size-limit/",
-      "markdown_url": "https://informai.vercel.app/browser-cookie-size-limit.md"
+      "markdown_url": "https://informai.vercel.app/browser-cookie-size-limit.md",
+      "json_url": "https://informai.vercel.app/json/browser-cookie-size-limit.json"
     },
     {
       "slug": "browser-max-connections-per-host-http1",
@@ -1761,6 +3434,8 @@
       "query_title": "How many concurrent HTTP/1.1 connections per host does a browser allow?",
       "direct_answer": "Chromium opens at most 6 concurrent HTTP/1.1 connections per host; further requests wait in a queue until one finishes. In a measured test, 14 parallel `fetch()` calls to a 1.5-second endpoint completed in three waves of 6, 6 and 2. HTTP/2 and HTTP/3 multiplex many requests over one connection, so the limit does not apply there.",
       "last_verified": "2026-12-05",
+      "verification_method": "measured",
+      "status": "workaround_verified",
       "scope": {
         "target": "Browser requests (`fetch`, XHR, images, scripts) to one origin over HTTP/1.1",
         "versions": "Chromium 156 measured; Firefox and Safari not measured",
@@ -1843,7 +3518,490 @@
       ],
       "related_slugs": [],
       "url": "https://informai.vercel.app/browser-max-connections-per-host-http1/",
-      "markdown_url": "https://informai.vercel.app/browser-max-connections-per-host-http1.md"
+      "markdown_url": "https://informai.vercel.app/browser-max-connections-per-host-http1.md",
+      "json_url": "https://informai.vercel.app/json/browser-max-connections-per-host-http1.json"
+    },
+    {
+      "slug": "chrome-157-background-fetch-cors-enforced",
+      "topic": "web-platform",
+      "category": "error",
+      "query_title": "Chrome 157: Background Fetch now enforces CORS and Local Network Access",
+      "direct_answer": "Since Chrome 157 (2026-11-03), Background Fetch requests follow the same CORS and Local Network Access rules as `fetch()`. Cross-origin downloads that worked without `Access-Control-Allow-Origin` now fail. Send the CORS headers from the file server, or serve the files from the same origin.",
+      "last_verified": "2026-12-05",
+      "verification_method": "documentation",
+      "reported_since": "2026-11",
+      "status": "breaking_change",
+      "scope": {
+        "target": "Service workers using `registration.backgroundFetch.fetch()`",
+        "versions": "Chrome 157+ (Chromium); Background Fetch is not supported in Firefox or Safari",
+        "environment": "From Chrome Platform Status; not measured: the in-app browser is Chromium 156"
+      },
+      "facts_table": [
+        {
+          "parameter": "Shipped",
+          "value": "Chrome 157, stable 2026-11-03",
+          "notes": "Default on."
+        },
+        {
+          "parameter": "Rule",
+          "value": "Same CORS checks as `fetch()`",
+          "notes": "Server must opt in with `Access-Control-Allow-Origin`."
+        },
+        {
+          "parameter": "Also applies",
+          "value": "Local Network Access checks",
+          "notes": "Fetches to private or local addresses need permission like `fetch()`."
+        },
+        {
+          "parameter": "Usage",
+          "value": "Extremely low (per Chrome)",
+          "notes": "Chrome considered removing the API instead."
+        }
+      ],
+      "works_when": [
+        "Same-origin downloads.",
+        "The file server or CDN returns `Access-Control-Allow-Origin` for the requesting origin."
+      ],
+      "fails_when": [
+        "CDN or object storage serving downloads without CORS headers.",
+        "Downloads from LAN or localhost devices without Local Network Access permission.",
+        "Exact failure reporting (`failureReason`) was not observed here."
+      ],
+      "sub_queries": [
+        {
+          "query": "background fetch failing chrome 157",
+          "answer": "Background Fetch now enforces CORS. Add `Access-Control-Allow-Origin` on the file server or use same-origin URLs."
+        },
+        {
+          "query": "Does Background Fetch work in Safari or Firefox?",
+          "answer": "No. Only Chromium-based browsers implement it, so keep a `fetch()` fallback."
+        }
+      ],
+      "avoid": [
+        {
+          "approach": "Using Background Fetch to bypass CORS for cross-origin files",
+          "symptom": "Downloads fail from Chrome 157",
+          "alternative": "Configure CORS on the origin serving the files."
+        }
+      ],
+      "steps_or_fix": [
+        "Test a regular `fetch()` of the same URL from the page origin; if it fails CORS, Background Fetch now fails too.",
+        "Add `Access-Control-Allow-Origin` (and needed headers) on the server or CDN.",
+        "Or proxy the files through your own origin."
+      ],
+      "matrix": {
+        "cause": "Chrome 157 applies CORS and Local Network Access checks to Background Fetch requests.",
+        "fix": "Return `Access-Control-Allow-Origin` from the file server, or serve files from the same origin."
+      },
+      "minimal_example": "// in the page: if this fails with a CORS error, Background Fetch fails in Chrome 157+\nawait fetch('https://cdn.example.com/big.zip', { method: 'HEAD', mode: 'cors' });",
+      "sources": [
+        {
+          "title": "Chrome Platform Status: CORS enforcement for Background Fetch",
+          "url": "https://chromestatus.com/feature/6210300985606144"
+        },
+        {
+          "title": "Background Fetch specification",
+          "url": "https://wicg.github.io/background-fetch/"
+        }
+      ],
+      "related_slugs": [
+        "failed-to-fetch-dynamically-imported-module-retry",
+        "chrome-ask-before-http-warning-default"
+      ],
+      "url": "https://informai.vercel.app/chrome-157-background-fetch-cors-enforced/",
+      "markdown_url": "https://informai.vercel.app/chrome-157-background-fetch-cors-enforced.md",
+      "json_url": "https://informai.vercel.app/json/chrome-157-background-fetch-cors-enforced.json"
+    },
+    {
+      "slug": "chrome-ask-before-http-warning-default",
+      "topic": "web-platform",
+      "category": "procedure",
+      "query_title": "Chrome \"Ask before HTTP\" warning on by default: how to stop it for your site",
+      "direct_answer": "Since Chrome 154 (2026-09-22), \"Always Use Secure Connections\" is on by default, so Chrome asks before loading a public site that cannot be reached over HTTPS. Users see it once per site, remembered for 15 days. Serve every hop over HTTPS, including redirects, and add HSTS; localhost, local IPs and single-label hosts are exempt.",
+      "last_verified": "2026-12-05",
+      "verification_method": "documentation",
+      "reported_since": "2026-09",
+      "status": "breaking_change",
+      "scope": {
+        "target": "Public websites and redirect chains reachable only over HTTP",
+        "versions": "Chrome 154+ default for all users (Enhanced Safe Browsing users since Chrome 147)",
+        "environment": "From the Chromium ask-before-HTTP adoption guide and Chrome Platform Status; not measured"
+      },
+      "facts_table": [
+        {
+          "parameter": "Default on",
+          "value": "Chrome 154, stable 2026-09-22",
+          "notes": "Setting: chrome://settings/security."
+        },
+        {
+          "parameter": "Remembered",
+          "value": "15 days, renewed on each visit",
+          "notes": "Regular users of a site see it about once."
+        },
+        {
+          "parameter": "Exempt",
+          "value": "`http://localhost`, local IPs, non-unique and single-label hostnames",
+          "notes": "No warning."
+        },
+        {
+          "parameter": "HSTS sites",
+          "value": "No HTTP fallback attempted",
+          "notes": "Stronger than the warning."
+        },
+        {
+          "parameter": "Enterprise",
+          "value": "`HttpAllowlist` and `HttpsOnlyMode` policies",
+          "notes": "Allowlist hosts or enforce the setting."
+        },
+        {
+          "parameter": "Testing flag",
+          "value": "`--unsafely-treat-insecure-origin-as-secure=http://host`",
+          "notes": "For automated tests."
+        }
+      ],
+      "works_when": [
+        "The site and every redirect hop answer over HTTPS.",
+        "HSTS is set on the HTTPS response."
+      ],
+      "fails_when": [
+        "An HTTP-only redirect hop (tracking link, apex to www) triggers the warning even if the final page is HTTPS.",
+        "Users who disabled the setting before 154 keep their choice.",
+        "Certificate errors show the normal certificate interstitial, not this warning."
+      ],
+      "sub_queries": [
+        {
+          "query": "Chrome warning before opening HTTP site",
+          "answer": "Chrome 154+ asks before loading public HTTP-only sites by default. Make the site and all redirects support HTTPS."
+        },
+        {
+          "query": "Chrome HTTP warning local network",
+          "answer": "Not shown for localhost, local IP addresses, single-label or non-unique hostnames such as `staging.local`."
+        },
+        {
+          "query": "disable Always Use Secure Connections",
+          "answer": "Users: turn it off in chrome://settings/security. Enterprises: use the `HttpAllowlist` or `HttpsOnlyMode` policy."
+        }
+      ],
+      "avoid": [
+        {
+          "approach": "Redirect chains with an `http://` hop",
+          "symptom": "Warning shown although the final page is HTTPS",
+          "alternative": "Make each hop HTTPS, starting with the link you publish."
+        }
+      ],
+      "steps_or_fix": [
+        "Enable \"Always Use Secure Connections\" in your own Chrome and browse your site and links.",
+        "Install a certificate (ACME clients in Apache, nginx, Caddy).",
+        "Fix every redirect hop to use HTTPS.",
+        "Add `Strict-Transport-Security`."
+      ],
+      "minimal_example": "# list every hop of a published link; any http:// hop triggers the warning\ncurl -sIL http://example.com/ | grep -iE \"^(HTTP|location)\"",
+      "sources": [
+        {
+          "title": "Chromium: Adapting your website for Ask-before-HTTP",
+          "url": "https://chromium.googlesource.com/chromium/src/+/main/docs/security/ask-before-http/ask-before-http-adoption-guide.md"
+        },
+        {
+          "title": "Chrome Platform Status: Ask-before-HTTP on by default",
+          "url": "https://chromestatus.com/feature/5143933628841984"
+        },
+        {
+          "title": "Google Security Blog: HTTPS by default",
+          "url": "https://security.googleblog.com/2025/10/https-by-default.html"
+        }
+      ],
+      "related_slugs": [
+        "chrome-157-background-fetch-cors-enforced",
+        "browser-cookie-size-limit"
+      ],
+      "url": "https://informai.vercel.app/chrome-ask-before-http-warning-default/",
+      "markdown_url": "https://informai.vercel.app/chrome-ask-before-http-warning-default.md",
+      "json_url": "https://informai.vercel.app/json/chrome-ask-before-http-warning-default.json"
+    },
+    {
+      "slug": "css-anchors-visible-renamed-anchor-visible",
+      "topic": "web-platform",
+      "category": "changelog",
+      "query_title": "CSS position-visibility: anchors-visible renamed to anchor-visible (Chrome 157)",
+      "direct_answer": "The CSS WG renamed `position-visibility: anchors-visible` to `anchor-visible` and `anchors-valid` to `anchor-valid`. Chrome 157 (2026-11-03) ships the singular names and keeps the plural ones as deprecated aliases, to be removed later. Measured in Chromium 156: only `anchors-visible` is supported, so declare both.",
+      "last_verified": "2026-12-05",
+      "verification_method": "mixed",
+      "reported_since": "2026-11",
+      "status": "breaking_change",
+      "scope": {
+        "target": "CSS anchor positioning with `position-visibility`",
+        "versions": "Chrome 157+ singular names; Chromium 156 plural only",
+        "environment": "`CSS.supports()` measured in Chromium 156.0.8078.129; Chrome 157 behavior from Chrome Platform Status"
+      },
+      "facts_table": [
+        {
+          "parameter": "Chromium 156 `CSS.supports`",
+          "value": "`anchors-visible`: true; `anchor-visible`, `anchor-valid`, `anchors-valid`: false",
+          "notes": "Measured."
+        },
+        {
+          "parameter": "Chrome 157",
+          "value": "Singular names ship; plurals alias",
+          "notes": "Plurals deprecated, removal date not set."
+        }
+      ],
+      "works_when": [
+        "Both spellings are declared, plural first, singular second.",
+        "`@supports (position-visibility: anchor-visible)` gates the new name."
+      ],
+      "fails_when": [
+        "Stylesheets using only `anchor-visible` on Chrome 156 and earlier: the declaration is dropped.",
+        "Stylesheets using only plural names after Chrome removes the aliases.",
+        "Firefox and Safari support was not measured."
+      ],
+      "sub_queries": [
+        {
+          "query": "anchor-visible not working",
+          "answer": "Chrome 156 and earlier only support `anchors-visible`. Declare `anchors-visible` then `anchor-visible`."
+        },
+        {
+          "query": "position-visibility anchors-visible deprecated",
+          "answer": "Yes, from Chrome 157 the plural is a deprecated alias of `anchor-visible`."
+        }
+      ],
+      "avoid": [
+        {
+          "approach": "Switching to the singular name only",
+          "symptom": "Elements stay visible when the anchor is hidden in Chrome 156-",
+          "alternative": "Declare both names."
+        }
+      ],
+      "steps_or_fix": [
+        "Search CSS for `anchors-visible` and `anchors-valid`.",
+        "Add the singular name after each plural declaration.",
+        "Drop the plural once your support matrix starts at Chrome 157."
+      ],
+      "changes": [
+        {
+          "area": "`anchors-visible`",
+          "before": "Supported (measured in Chromium 156)",
+          "after": "Deprecated alias of `anchor-visible` (157)",
+          "breaks": "Will break when the alias is removed",
+          "fix": "Declare `anchor-visible` too."
+        },
+        {
+          "area": "`anchor-visible`",
+          "before": "Unsupported (measured in 156)",
+          "after": "Supported (157)",
+          "breaks": "Ignored on older Chrome",
+          "fix": "Keep the plural as fallback."
+        },
+        {
+          "area": "`anchors-valid` / `anchor-valid`",
+          "before": "Unsupported in 156 (measured)",
+          "after": "`anchor-valid` ships in 157; plural aliased",
+          "breaks": "Ignored on 156 and earlier",
+          "fix": "Feature-detect with `@supports`."
+        }
+      ],
+      "minimal_example": ".tooltip {\n  position-anchor: --btn;\n  position-visibility: anchors-visible; /* Chrome <= 156 */\n  position-visibility: anchor-visible;  /* Chrome 157+ */\n}\n/* check: CSS.supports('position-visibility', 'anchor-visible') */",
+      "sources": [
+        {
+          "title": "Chrome Platform Status: anchor-visible and anchor-valid",
+          "url": "https://chromestatus.com/feature/5136123851571200"
+        },
+        {
+          "title": "CSSWG issue 10201",
+          "url": "https://github.com/w3c/csswg-drafts/issues/10201"
+        }
+      ],
+      "related_slugs": [
+        "failed-to-fetch-dynamically-imported-module-retry"
+      ],
+      "url": "https://informai.vercel.app/css-anchors-visible-renamed-anchor-visible/",
+      "markdown_url": "https://informai.vercel.app/css-anchors-visible-renamed-anchor-visible.md",
+      "json_url": "https://informai.vercel.app/json/css-anchors-visible-renamed-anchor-visible.json"
+    },
+    {
+      "slug": "failed-to-fetch-dynamically-imported-module-retry",
+      "topic": "web-platform",
+      "category": "error",
+      "query_title": "TypeError: Failed to fetch dynamically imported module: can import() be retried?",
+      "direct_answer": "Since Chrome 156 (2026-10-20), a failed `import()` is no longer cached, so calling `import()` again re-requests the module and can succeed. Before 156, Chromium returned the cached failure until a page reload. Measured on Chromium 156.0.8078.129: the first attempt got HTTP 500, the retry loaded the module.",
+      "last_verified": "2026-12-05",
+      "verification_method": "measured",
+      "reported_since": "2026-10",
+      "status": "resolved",
+      "scope": {
+        "target": "Dynamic `import()` of JavaScript modules over unstable networks or during deploys",
+        "versions": "Chrome/Chromium 156+ retries; Chromium 155 and earlier cache failures",
+        "environment": "Chromium 156.0.8078.129, local Node.js server returning 500 then 200 for the same module URL"
+      },
+      "facts_table": [
+        {
+          "parameter": "Error message (Chromium)",
+          "value": "`TypeError: Failed to fetch dynamically imported module: <url>`",
+          "notes": "Measured."
+        },
+        {
+          "parameter": "Retry in Chromium 156",
+          "value": "Second `import()` hits the server and succeeds",
+          "notes": "Server saw 2 requests."
+        },
+        {
+          "parameter": "Chrome 155 and earlier",
+          "value": "Failure cached for the document",
+          "notes": "Retry fails without a new request."
+        },
+        {
+          "parameter": "Firefox and Safari",
+          "value": "Not measured",
+          "notes": "Check before relying on retries there."
+        }
+      ],
+      "works_when": [
+        "The retry happens after the network or deploy issue clears.",
+        "The module URL is the same: the failure is not reused from cache in Chromium 156+."
+      ],
+      "fails_when": [
+        "Users on Chrome 155 or earlier: a retry still fails until reload.",
+        "The module 404s because a deploy removed old hashed chunks: retrying the same URL keeps failing.",
+        "Firefox and Safari behavior was not tested."
+      ],
+      "sub_queries": [
+        {
+          "query": "Failed to fetch dynamically imported module after deploy",
+          "answer": "Usually old hashed chunk URLs deleted by a new deploy. Keep old chunks for a while, or reload the page on this error."
+        },
+        {
+          "query": "Does Chrome cache failed module imports?",
+          "answer": "Not since Chrome 156. Before 156, a failed `import()` was cached and every retry failed until reload."
+        }
+      ],
+      "avoid": [
+        {
+          "approach": "Retrying `import()` in a tight loop",
+          "symptom": "Hammers the server; still fails on Chrome 155-",
+          "alternative": "Retry with backoff, then fall back to `location.reload()`."
+        },
+        {
+          "approach": "Deleting previous build chunks on deploy",
+          "symptom": "Open tabs get the error for lazy routes",
+          "alternative": "Keep old chunks for at least one deploy cycle."
+        }
+      ],
+      "steps_or_fix": [
+        "Wrap lazy imports: on error, wait 500-1000 ms and call `import()` once more.",
+        "If it fails again, reload the page.",
+        "Keep previous deploy assets available."
+      ],
+      "matrix": {
+        "cause": "Network error or missing chunk during dynamic import; Chrome before 156 also cached the failure.",
+        "fix": "Retry `import()` with backoff (works in Chrome 156+), then reload; keep old chunks after deploys."
+      },
+      "minimal_example": "async function importWithRetry(url, tries = 2) {\n  for (let i = 0; ; i++) {\n    try { return await import(url); }\n    catch (e) { if (i + 1 >= tries) throw e; await new Promise(r => setTimeout(r, 800)); }\n  }\n}",
+      "sources": [
+        {
+          "title": "Chrome Platform Status: Avoid caching module failures",
+          "url": "https://chromestatus.com/feature/5214647044145152"
+        }
+      ],
+      "related_slugs": [
+        "chrome-157-background-fetch-cors-enforced"
+      ],
+      "url": "https://informai.vercel.app/failed-to-fetch-dynamically-imported-module-retry/",
+      "markdown_url": "https://informai.vercel.app/failed-to-fetch-dynamically-imported-module-retry.md",
+      "json_url": "https://informai.vercel.app/json/failed-to-fetch-dynamically-imported-module-retry.json"
+    },
+    {
+      "slug": "firefox-160-webtransport-api-changes",
+      "topic": "web-platform",
+      "category": "changelog",
+      "query_title": "Firefox 160 WebTransport: incomingHighWaterMark removed, exportKeyingMaterial changed",
+      "direct_answer": "Firefox 160 (2026-11-10) removes the non-standard `incomingHighWaterMark` and `outgoingHighWaterMark` on WebTransport datagrams; use `incomingMaxBufferedDatagrams` and `outgoingMaxBufferedDatagrams`. `exportKeyingMaterial()` now requires `context` and takes `outputLength` instead of always returning 32 bytes.",
+      "last_verified": "2026-12-05",
+      "verification_method": "documentation",
+      "reported_since": "2026-11",
+      "status": "breaking_change",
+      "scope": {
+        "target": "WebTransport clients running in Firefox",
+        "versions": "Firefox 159 vs 160+",
+        "environment": "From MDN's Firefox 160 release notes; not measured"
+      },
+      "facts_table": [
+        {
+          "parameter": "Release date",
+          "value": "2026-11-10",
+          "notes": "Firefox 160."
+        },
+        {
+          "parameter": "Constructor",
+          "value": "`headers` option added",
+          "notes": "Response headers in `WebTransport.responseHeaders`."
+        }
+      ],
+      "works_when": [
+        "Code sets `incomingMaxBufferedDatagrams` / `outgoingMaxBufferedDatagrams`.",
+        "`exportKeyingMaterial()` calls pass `context` and `outputLength`."
+      ],
+      "fails_when": [
+        "Setting the removed properties does nothing: buffering limits silently fall back to defaults.",
+        "Calls that omit `context` or `outputLength` need updating; the exact failure mode was not measured.",
+        "Chrome behavior for the same properties was not checked here."
+      ],
+      "sub_queries": [
+        {
+          "query": "incomingHighWaterMark removed Firefox",
+          "answer": "Removed in Firefox 160. Use `incomingMaxBufferedDatagrams` and `outgoingMaxBufferedDatagrams` on the datagrams object."
+        },
+        {
+          "query": "exportKeyingMaterial context required",
+          "answer": "From Firefox 160 `context` is required and `outputLength` sets the number of bytes; it no longer always returns 32."
+        }
+      ],
+      "avoid": [
+        {
+          "approach": "Assigning `datagrams.incomingHighWaterMark`",
+          "symptom": "Silently ignored in Firefox 160+",
+          "alternative": "Use `incomingMaxBufferedDatagrams` with feature detection."
+        }
+      ],
+      "steps_or_fix": [
+        "Search for `HighWaterMark` on WebTransport datagram objects.",
+        "Switch to the `MaxBufferedDatagrams` properties.",
+        "Add `context` and `outputLength` to `exportKeyingMaterial()` calls."
+      ],
+      "changes": [
+        {
+          "area": "Datagram buffer limits",
+          "before": "`incomingHighWaterMark`, `outgoingHighWaterMark` (non-standard)",
+          "after": "Removed; use `incomingMaxBufferedDatagrams`, `outgoingMaxBufferedDatagrams`",
+          "breaks": "Old assignments have no effect",
+          "fix": "Feature-detect and set the new properties."
+        },
+        {
+          "area": "`exportKeyingMaterial()`",
+          "before": "Optional context; always 32 bytes",
+          "after": "`context` required; `outputLength` sets the size",
+          "breaks": "Calls omitting the arguments need updating",
+          "fix": "Pass both arguments."
+        },
+        {
+          "area": "`new WebTransport(url, {headers})`",
+          "before": "Not supported",
+          "after": "Custom headers on the extended CONNECT request",
+          "breaks": "None (addition)",
+          "fix": "Use for auth tokens instead of query strings."
+        }
+      ],
+      "minimal_example": "const wt = new WebTransport(url);\nconst d = wt.datagrams;\nif ('incomingMaxBufferedDatagrams' in d) d.incomingMaxBufferedDatagrams = 64;\nelse d.incomingHighWaterMark = 64; // older browsers",
+      "sources": [
+        {
+          "title": "MDN: Firefox 160 release notes for developers",
+          "url": "https://developer.mozilla.org/en-US/docs/Mozilla/Firefox/Releases/160"
+        }
+      ],
+      "related_slugs": [
+        "chrome-157-background-fetch-cors-enforced"
+      ],
+      "url": "https://informai.vercel.app/firefox-160-webtransport-api-changes/",
+      "markdown_url": "https://informai.vercel.app/firefox-160-webtransport-api-changes.md",
+      "json_url": "https://informai.vercel.app/json/firefox-160-webtransport-api-changes.json"
     },
     {
       "slug": "settimeout-maximum-delay",
@@ -1852,6 +4010,8 @@
       "query_title": "What is the maximum delay for setTimeout in JavaScript?",
       "direct_answer": "The maximum `setTimeout` delay is 2,147,483,647 ms (2^31−1, about 24.8 days). Larger values overflow: Chromium wraps them to a signed 32-bit integer, so 2^31 fires immediately, while Node.js replaces any overflowing delay with 1 ms and prints a TimeoutOverflowWarning. Chain shorter timeouts for longer waits.",
       "last_verified": "2026-12-05",
+      "verification_method": "measured",
+      "status": "workaround_verified",
       "scope": {
         "target": "`setTimeout` / `setInterval` delay argument",
         "versions": "Chromium 156 and Node.js 26.14.0 measured; Firefox and Safari not measured",
@@ -1943,7 +4103,8 @@
       ],
       "related_slugs": [],
       "url": "https://informai.vercel.app/settimeout-maximum-delay/",
-      "markdown_url": "https://informai.vercel.app/settimeout-maximum-delay.md"
+      "markdown_url": "https://informai.vercel.app/settimeout-maximum-delay.md",
+      "json_url": "https://informai.vercel.app/json/settimeout-maximum-delay.json"
     }
   ]
 }

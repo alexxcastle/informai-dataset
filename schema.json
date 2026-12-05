@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://informai.vercel.app/schema.json",
+  "$id": "https://informai.vercel.app/dataset/schema.json",
   "title": "InformAI record",
   "description": "One record = one atomic question = one page. Content rules (max 60-word answer, banned filler, near-duplicate detection) are enforced by scripts/validate.mjs in the site repository.",
   "type": "object",
@@ -12,6 +12,8 @@
     "query_title",
     "direct_answer",
     "last_verified",
+    "verification_method",
+    "status",
     "scope",
     "facts_table",
     "sub_queries",
@@ -57,6 +59,27 @@
     "last_verified": {
       "type": "string",
       "format": "date"
+    },
+    "verification_method": {
+      "enum": [
+        "reproduced",
+        "measured",
+        "documentation",
+        "mixed"
+      ]
+    },
+    "reported_since": {
+      "type": "string",
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])$",
+      "description": "Month the problem was first reported or the change shipped (YYYY-MM). Omitted for long-standing behavior with no citable origin date."
+    },
+    "status": {
+      "enum": [
+        "active_bug",
+        "breaking_change",
+        "workaround_verified",
+        "resolved"
+      ]
     },
     "scope": {
       "type": "object",
@@ -274,6 +297,9 @@
       "type": "string"
     },
     "markdown_url": {
+      "type": "string"
+    },
+    "json_url": {
       "type": "string"
     }
   }
