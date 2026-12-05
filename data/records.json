@@ -1,0 +1,1949 @@
+{
+  "source": "https://informai.vercel.app",
+  "generated": "2026-12-05",
+  "count": 18,
+  "records": [
+    {
+      "slug": "failed-to-push-some-refs-rejected-fetch-first",
+      "topic": "git",
+      "category": "error",
+      "query_title": "error: failed to push some refs ! [rejected] main -> main (fetch first)",
+      "direct_answer": "The remote branch contains commits your local repository has never fetched, so git refuses a push that would discard them (exit code 1). Run `git pull --rebase` (or `git pull --no-rebase`), resolve conflicts, then push again. Force-pushing also succeeds but deletes the other commits from the remote branch.",
+      "last_verified": "2026-12-05",
+      "scope": {
+        "target": "git push to a branch updated by someone else",
+        "versions": "Reproduced on git 2.50.1 (Apple Git-155)",
+        "environment": "macOS (Darwin 25), local bare remote; hosted remotes (GitHub, GitLab) return the same client message"
+      },
+      "facts_table": [
+        {
+          "parameter": "Exit code",
+          "value": "1",
+          "notes": "Nothing is written to the remote."
+        },
+        {
+          "parameter": "`(fetch first)`",
+          "value": "Remote has commit objects you do not have locally",
+          "notes": "Hint: \"the remote contains work that you do not have locally\"."
+        },
+        {
+          "parameter": "`(non-fast-forward)`",
+          "value": "You fetched the remote commits but your branch is behind or diverged",
+          "notes": "Hint: \"the tip of your current branch is behind its remote counterpart\". Same fix."
+        },
+        {
+          "parameter": "`--force-with-lease` without fresh fetch",
+          "value": "Rejected: `(stale info)`",
+          "notes": "Verified: protects the unseen remote commits."
+        },
+        {
+          "parameter": "`--force`",
+          "value": "Overwrites the remote branch",
+          "notes": "Other people's commits are removed from the branch."
+        },
+        {
+          "parameter": "Fix verified",
+          "value": "`git pull --rebase` then `git push`",
+          "notes": "Push succeeded after rebasing onto the remote tip."
+        }
+      ],
+      "works_when": [
+        "Another clone or a web UI commit (e.g. README edit) advanced the branch since your last fetch.",
+        "You have permission to push and the branch is not protected."
+      ],
+      "fails_when": [
+        "The branch is protected against your push or requires pull requests: the server rejects with a different message; pulling does not help.",
+        "Rebase hits conflicts: resolve each, `git add`, `git rebase --continue` before pushing.",
+        "A plain `git pull` with no `pull.rebase` setting stops with \"Need to specify how to reconcile divergent branches\"."
+      ],
+      "steps_or_fix": [
+        "Fetch and integrate: `git pull --rebase origin main`.",
+        "Resolve conflicts if any, `git add <file>`, `git rebase --continue`.",
+        "Push: `git push origin main`.",
+        "Only if you intend to overwrite the remote: `git fetch` then `git push --force-with-lease`."
+      ],
+      "minimal_example": "$ git push origin main\n ! [rejected]        main -> main (fetch first)\nerror: failed to push some refs to '.../remote.git'\n$ git pull --rebase origin main\n$ git push origin main\n   e28fdd9..7903eff  main -> main",
+      "sources": [
+        {
+          "title": "git-push documentation: Note about fast-forwards",
+          "url": "https://git-scm.com/docs/git-push#_note_about_fast_forwards"
+        }
+      ],
+      "sub_queries": [
+        {
+          "query": "git push fetch first vs non-fast-forward",
+          "answer": "`(fetch first)`: the remote has commits you never fetched. `(non-fast-forward)`: you fetched them but your branch is behind; the fix is the same."
+        },
+        {
+          "query": "git force-with-lease stale info",
+          "answer": "`--force-with-lease` rejects the push with `(stale info)` when your remote-tracking ref is outdated, protecting commits you have not seen (verified)."
+        },
+        {
+          "query": "git push rejected exit code",
+          "answer": "Exit code 1; nothing is written to the remote."
+        }
+      ],
+      "avoid": [
+        {
+          "approach": "`git push --force`",
+          "symptom": "Other contributors' commits vanish from the remote branch",
+          "alternative": "`git pull --rebase`, then `git push`."
+        },
+        {
+          "approach": "Deleting the local repository and cloning again",
+          "symptom": "Unpushed local commits are lost",
+          "alternative": "`git pull --rebase` keeps local commits."
+        }
+      ],
+      "matrix": {
+        "cause": "The remote branch has commits that your local repository has never fetched.",
+        "fix": "`git pull --rebase origin main`, resolve conflicts, then `git push`."
+      },
+      "related_slugs": [
+        "fatal-need-to-specify-how-to-reconcile-divergent-branches"
+      ],
+      "url": "https://informai.vercel.app/failed-to-push-some-refs-rejected-fetch-first/",
+      "markdown_url": "https://informai.vercel.app/failed-to-push-some-refs-rejected-fetch-first.md"
+    },
+    {
+      "slug": "fatal-need-to-specify-how-to-reconcile-divergent-branches",
+      "topic": "git",
+      "category": "error",
+      "query_title": "fatal: Need to specify how to reconcile divergent branches",
+      "direct_answer": "`git pull` stops with exit code 128 when local and remote branches both have new commits and no pull strategy is configured. Pass `--no-rebase` (merge), `--rebase` or `--ff-only` once, or set `pull.rebase` or `pull.ff` in git config. Nothing is merged or changed when this error appears; the fetch already completed.",
+      "last_verified": "2026-12-05",
+      "scope": {
+        "target": "git pull with divergent local and remote branches",
+        "versions": "Reproduced on git 2.50.1 (Apple Git-155) with an empty global config",
+        "environment": "macOS (Darwin 25), local bare remote"
+      },
+      "facts_table": [
+        {
+          "parameter": "Exit code",
+          "value": "128",
+          "notes": "Working tree and local branch are left untouched."
+        },
+        {
+          "parameter": "Fetch",
+          "value": "Already done",
+          "notes": "`origin/main` is updated before the error; only the integration step is refused."
+        },
+        {
+          "parameter": "`git config pull.rebase false`",
+          "value": "Merge",
+          "notes": "Creates a merge commit when histories diverge."
+        },
+        {
+          "parameter": "`git config pull.rebase true`",
+          "value": "Rebase",
+          "notes": "Replays local commits on top of the remote branch; linear history."
+        },
+        {
+          "parameter": "`git config pull.ff only`",
+          "value": "Fast-forward only",
+          "notes": "Divergent branches then fail with \"fatal: Not possible to fast-forward, aborting.\" (verified)."
+        },
+        {
+          "parameter": "Scope of setting",
+          "value": "Repository, or all repositories with `--global`",
+          "notes": "A command-line flag overrides the configured default for one invocation."
+        }
+      ],
+      "works_when": [
+        "Branches really diverged and you choose how to integrate them; any of the three options resolves the error.",
+        "Branches did not diverge: a fast-forward pull succeeds without any configuration."
+      ],
+      "fails_when": [
+        "`pull.ff only` is set and branches diverged: pull still fails; use `--rebase` or `--no-rebase` explicitly.",
+        "Rebase stops on a conflict: resolve, `git add`, then `git rebase --continue`, or abort with `git rebase --abort`.",
+        "The histories have no common commit: the merge variant then fails with \"refusing to merge unrelated histories\"."
+      ],
+      "steps_or_fix": [
+        "Inspect what diverged: `git log --oneline --graph HEAD origin/main`.",
+        "Integrate once: `git pull --rebase` for linear history, or `git pull --no-rebase` for a merge commit.",
+        "Set a default to stop the prompt: `git config --global pull.rebase true` (or `false`).",
+        "Push the result: `git push`."
+      ],
+      "minimal_example": "$ git pull\nhint: You have divergent branches and need to specify how to reconcile them.\nfatal: Need to specify how to reconcile divergent branches.\n$ git pull --rebase          # or: git pull --no-rebase\n$ git config --global pull.rebase true",
+      "sources": [
+        {
+          "title": "git-pull documentation",
+          "url": "https://git-scm.com/docs/git-pull"
+        }
+      ],
+      "sub_queries": [
+        {
+          "query": "git pull.rebase true vs false",
+          "answer": "`pull.rebase true` replays local commits on top of the remote branch (linear history); `false` creates a merge commit. Both resolve the error."
+        },
+        {
+          "query": "git pull ff only divergent branches",
+          "answer": "With `pull.ff only`, divergent branches fail with \"fatal: Not possible to fast-forward, aborting.\" (verified on git 2.50.1)."
+        },
+        {
+          "query": "git pull divergent branches exit code",
+          "answer": "Exit code 128 after the fetch has completed; the local branch and working tree are unchanged."
+        }
+      ],
+      "avoid": [
+        {
+          "approach": "`git reset --hard origin/main` to make the error go away",
+          "symptom": "Your local commits disappear from the branch",
+          "alternative": "`git pull --rebase` keeps them on top of the remote commits."
+        },
+        {
+          "approach": "Setting `pull.ff only` as the fix",
+          "symptom": "Divergent branches still fail: \"Not possible to fast-forward\"",
+          "alternative": "Pass `--rebase` or `--no-rebase` when branches diverged."
+        }
+      ],
+      "matrix": {
+        "cause": "Local and remote both have new commits and neither `pull.rebase` nor `pull.ff` is set.",
+        "fix": "`git pull --rebase` or `git pull --no-rebase`; set a default with `git config --global pull.rebase true`."
+      },
+      "related_slugs": [
+        "fatal-refusing-to-merge-unrelated-histories",
+        "failed-to-push-some-refs-rejected-fetch-first"
+      ],
+      "url": "https://informai.vercel.app/fatal-need-to-specify-how-to-reconcile-divergent-branches/",
+      "markdown_url": "https://informai.vercel.app/fatal-need-to-specify-how-to-reconcile-divergent-branches.md"
+    },
+    {
+      "slug": "fatal-not-a-git-repository",
+      "topic": "git",
+      "category": "error",
+      "query_title": "fatal: not a git repository (or any of the parent directories): .git",
+      "direct_answer": "Git searched the current directory and every parent for a `.git` directory and found none, so the command exits with code 128. Run it inside the repository (`cd` into it or use `git -C <path>`), or create one with `git init`. A damaged `.git` (for example a missing HEAD file) produces the same message.",
+      "last_verified": "2026-12-05",
+      "scope": {
+        "target": "Any git command that needs a repository",
+        "versions": "Reproduced on git 2.50.1 (Apple Git-155)",
+        "environment": "macOS (Darwin 25), APFS, local directories"
+      },
+      "facts_table": [
+        {
+          "parameter": "Exit code",
+          "value": "128",
+          "notes": "Same for all variants below."
+        },
+        {
+          "parameter": "Search order",
+          "value": "Current directory, then each parent up to `/`",
+          "notes": "Stops at a filesystem boundary unless `GIT_DISCOVERY_ACROSS_FILESYSTEM=1`."
+        },
+        {
+          "parameter": "Missing `.git/HEAD`",
+          "value": "Same message as no repository",
+          "notes": "Verified: deleting HEAD makes git ignore the directory."
+        },
+        {
+          "parameter": "`GIT_DIR` set to a wrong path",
+          "value": "`fatal: not a git repository: '/path'`",
+          "notes": "The message names the path instead of `.git`."
+        },
+        {
+          "parameter": "`.git` file with bad `gitdir:` line",
+          "value": "`fatal: not a git repository: /path`",
+          "notes": "Happens in worktrees or submodules whose target moved."
+        },
+        {
+          "parameter": "Find repository root",
+          "value": "`git rev-parse --show-toplevel`",
+          "notes": "Works from any subdirectory of a repository."
+        }
+      ],
+      "works_when": [
+        "The command is run from the repository root or any subdirectory of it.",
+        "`git -C <repo-path> <command>` is used from outside the repository."
+      ],
+      "fails_when": [
+        "The shell, IDE task or CI step starts in a different directory than expected.",
+        "`GIT_DIR` or `GIT_WORK_TREE` is exported from an earlier session.",
+        "A worktree or submodule `.git` file points to a moved or deleted directory.",
+        "A container or another user owns the repository: git reports \"detected dubious ownership\" instead, a different error."
+      ],
+      "steps_or_fix": [
+        "Print the current directory: `pwd`, and list it: `ls -a` (look for `.git`).",
+        "`cd` into the repository, or run `git -C /path/to/repo status`.",
+        "Clear stale variables: `unset GIT_DIR GIT_WORK_TREE`.",
+        "If `.git` is a file, check its `gitdir:` path; for worktrees run `git worktree prune` from the main repository.",
+        "If no repository exists yet: `git init` (or `git clone <url>`)."
+      ],
+      "minimal_example": "$ mkdir plain && cd plain && git status\nfatal: not a git repository (or any of the parent directories): .git\n$ GIT_DIR=/nonexistent git status\nfatal: not a git repository: '/nonexistent'\n$ git -C ~/code/myrepo status   # works from anywhere",
+      "sources": [
+        {
+          "title": "git documentation: environment variables (GIT_DIR, GIT_DISCOVERY_ACROSS_FILESYSTEM)",
+          "url": "https://git-scm.com/docs/git#_environment_variables"
+        }
+      ],
+      "sub_queries": [
+        {
+          "query": "git find repository root",
+          "answer": "`git rev-parse --show-toplevel` prints the root from any subdirectory; outside a repository it fails with the same error."
+        },
+        {
+          "query": "git run command in another directory",
+          "answer": "`git -C /path/to/repo <command>` runs as if git was started in that directory."
+        },
+        {
+          "query": "GIT_DIR not a git repository",
+          "answer": "A wrong `GIT_DIR` gives \"fatal: not a git repository: '/path'\" with the path in the message. Clear it with `unset GIT_DIR`."
+        }
+      ],
+      "avoid": [
+        {
+          "approach": "Running `git init` in a subfolder of an existing project",
+          "symptom": "A new empty nested repository; history looks missing",
+          "alternative": "`cd` to the real root found with `git rev-parse --show-toplevel`."
+        },
+        {
+          "approach": "Running `sudo git ...`",
+          "symptom": "Different user and environment; can fail with \"detected dubious ownership\" instead",
+          "alternative": "Run git as the repository owner from the right directory."
+        }
+      ],
+      "matrix": {
+        "cause": "No `.git` in the current directory or any parent, or `GIT_DIR` / a `.git` file points to a missing path.",
+        "fix": "`cd` into the repository or use `git -C <path>`; `unset GIT_DIR GIT_WORK_TREE`."
+      },
+      "related_slugs": [],
+      "url": "https://informai.vercel.app/fatal-not-a-git-repository/",
+      "markdown_url": "https://informai.vercel.app/fatal-not-a-git-repository.md"
+    },
+    {
+      "slug": "fatal-refusing-to-merge-unrelated-histories",
+      "topic": "git",
+      "category": "error",
+      "query_title": "fatal: refusing to merge unrelated histories",
+      "direct_answer": "Git 2.9 and later aborts `git merge` or a merging `git pull` with exit code 128 when the two branches share no common commit. Add `--allow-unrelated-histories` to combine them once. It usually happens after creating a remote repository with its own README or LICENSE commit and pulling it into a separately initialized local repository.",
+      "last_verified": "2026-12-05",
+      "scope": {
+        "target": "git merge, git pull (merge mode)",
+        "versions": "Git 2.9.0+; reproduced on git 2.50.1 (Apple Git-155)",
+        "environment": "macOS (Darwin 25), local repositories, no hosting provider involved"
+      },
+      "facts_table": [
+        {
+          "parameter": "Exit code",
+          "value": "128",
+          "notes": "Same code for `git merge` and `git pull --no-rebase`."
+        },
+        {
+          "parameter": "Check introduced",
+          "value": "Git 2.9.0 (2016)",
+          "notes": "Earlier versions merged unrelated histories without asking."
+        },
+        {
+          "parameter": "Override flag",
+          "value": "`--allow-unrelated-histories`",
+          "notes": "Per invocation only. The git-merge manual states no config variable exists or will be added."
+        },
+        {
+          "parameter": "`git rebase` / `git pull --rebase`",
+          "value": "Not affected",
+          "notes": "Replays local commits on top of the other branch; no merge base check. Verified on 2.50.1."
+        },
+        {
+          "parameter": "Same file on both sides",
+          "value": "`CONFLICT (add/add)`",
+          "notes": "E.g. README.md created in both repositories; resolve by hand, then commit."
+        },
+        {
+          "parameter": "Plain `git pull` without `pull.rebase` set",
+          "value": "Stops earlier: \"Need to specify how to reconcile divergent branches\"",
+          "notes": "Observed on 2.50.1; pass `--no-rebase` or `--rebase` explicitly."
+        }
+      ],
+      "works_when": [
+        "Both histories belong to the same project, e.g. a hosted repository initialized with a README plus an existing local repository.",
+        "You intentionally import another repository's full history into the current one."
+      ],
+      "fails_when": [
+        "The remote URL points to the wrong repository: the flag merges an unrelated project without complaint. Check `git remote -v` first.",
+        "The clone is shallow (`--depth`): the merge base can lie outside the fetched history. Run `git fetch --unshallow` instead of using the flag.",
+        "Both sides contain the same paths: the merge stops with add/add conflicts that need manual resolution."
+      ],
+      "steps_or_fix": [
+        "Confirm the remote is the intended repository: `git remote -v`.",
+        "Merge once with the override: `git pull --no-rebase origin main --allow-unrelated-histories`.",
+        "Resolve any `CONFLICT (add/add)` files, then `git add <files>` and `git commit`.",
+        "Push: `git push origin main`.",
+        "Alternative without a merge commit: `git pull --rebase origin main` replays local commits on top of the remote branch."
+      ],
+      "minimal_example": "git init -q a && git -C a commit -q --allow-empty -m a1\ngit init -q b && git -C b commit -q --allow-empty -m b1\ncd b\ngit pull --no-rebase ../a main\n# fatal: refusing to merge unrelated histories   (exit 128)\ngit pull --no-rebase ../a main --allow-unrelated-histories\n# Merge made by the 'ort' strategy.",
+      "sources": [
+        {
+          "title": "git-merge documentation: --allow-unrelated-histories",
+          "url": "https://git-scm.com/docs/git-merge"
+        }
+      ],
+      "sub_queries": [
+        {
+          "query": "git allow-unrelated-histories config option",
+          "answer": "No config option exists. The git-merge manual states no configuration variable for it exists or will be added, so pass the flag on each merge."
+        },
+        {
+          "query": "git unrelated histories exit code",
+          "answer": "Exit code 128. Nothing is merged and the working tree is unchanged."
+        },
+        {
+          "query": "git rebase unrelated histories",
+          "answer": "`git rebase` and `git pull --rebase` do not run this check; they replay local commits on top of the other branch (verified on git 2.50.1)."
+        }
+      ],
+      "avoid": [
+        {
+          "approach": "Looking for a git config key that always allows unrelated histories",
+          "symptom": "No such key exists; the error repeats on every merge",
+          "alternative": "Pass `--allow-unrelated-histories` once for the merge that joins the histories."
+        },
+        {
+          "approach": "`git push --force` so the remote matches the local repository",
+          "symptom": "The remote's own commits (README, LICENSE) are deleted",
+          "alternative": "Merge once with the flag, or `git pull --rebase`."
+        },
+        {
+          "approach": "Using the flag in a shallow clone",
+          "symptom": "Histories that are related get merged as if they were not",
+          "alternative": "`git fetch --unshallow` first."
+        }
+      ],
+      "matrix": {
+        "cause": "The two branches share no common commit, e.g. a remote created with its own README.",
+        "fix": "`git pull --no-rebase origin main --allow-unrelated-histories`, then resolve add/add conflicts."
+      },
+      "related_slugs": [
+        "fatal-need-to-specify-how-to-reconcile-divergent-branches",
+        "failed-to-push-some-refs-rejected-fetch-first"
+      ],
+      "url": "https://informai.vercel.app/fatal-refusing-to-merge-unrelated-histories/",
+      "markdown_url": "https://informai.vercel.app/fatal-refusing-to-merge-unrelated-histories.md"
+    },
+    {
+      "slug": "claude-api-413-request-too-large",
+      "topic": "llm-api",
+      "category": "limit",
+      "query_title": "Claude API 413 request_too_large: what is the maximum request size?",
+      "direct_answer": "HTTP 413 `request_too_large` means the request body exceeded the API's byte limit, 32 MB for the Messages API. It is about bytes, not tokens: base64 images and PDFs are the usual cause. Upload large files once with the Files API and reference them by `file_id`, or resize and split the input.",
+      "last_verified": "2026-12-05",
+      "scope": {
+        "target": "Anthropic Claude API, Messages endpoint",
+        "versions": "Limits as documented on 2026-12-05",
+        "environment": "Checked against Anthropic's API reference; not reproduced with live requests"
+      },
+      "facts_table": [
+        {
+          "parameter": "Status / type",
+          "value": "413 `request_too_large`",
+          "notes": "SDK exception: `ContentTooLargeError` (Python, TypeScript)."
+        },
+        {
+          "parameter": "Messages API body limit",
+          "value": "32 MB",
+          "notes": "Includes base64 overhead (~33% larger than the raw file)."
+        },
+        {
+          "parameter": "PDF input",
+          "value": "Max 600 pages",
+          "notes": "100 pages on 200K-context models."
+        },
+        {
+          "parameter": "Image resolution (high-res models)",
+          "value": "2576 px on the long edge",
+          "notes": "Opus 4.7+, Sonnet 5+; older models 1568 px. Larger images cost tokens, not only bytes."
+        },
+        {
+          "parameter": "Files API reference",
+          "value": "`{\"type\": \"file\", \"file_id\": \"...\"}`",
+          "notes": "File bytes are not resent in each request body."
+        },
+        {
+          "parameter": "Too many tokens instead",
+          "value": "400 \"prompt is too long\"",
+          "notes": "Different error: context window, not request size."
+        }
+      ],
+      "works_when": [
+        "The serialized JSON body, including base64 data, is under 32 MB.",
+        "Large or repeated files are uploaded once and referenced by `file_id`."
+      ],
+      "fails_when": [
+        "Several images or PDFs in one request add up past 32 MB even if each is small.",
+        "Resending the full conversation each turn grows the body until it exceeds the limit.",
+        "Proxies or gateways in front of the API may enforce lower body limits (not covered here)."
+      ],
+      "steps_or_fix": [
+        "Measure the body size: `len(json.dumps(payload).encode())`.",
+        "Resize images to the model's maximum useful resolution and re-encode (JPEG/WebP).",
+        "Upload large documents with the Files API and send `file_id` references.",
+        "Split very large documents across requests, or trim old turns from history."
+      ],
+      "minimal_example": "import json\nsize = len(json.dumps(payload).encode())\nprint(f\"{size/1e6:.1f} MB\", \"OK\" if size < 32e6 else \"too large: use Files API\")",
+      "sources": [
+        {
+          "title": "Anthropic API: Errors",
+          "url": "https://platform.claude.com/docs/en/api/errors"
+        },
+        {
+          "title": "Anthropic docs: Files API",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/files"
+        }
+      ],
+      "sub_queries": [
+        {
+          "query": "claude api max request size",
+          "answer": "32 MB per Messages API request body, base64 data included."
+        },
+        {
+          "query": "claude pdf page limit",
+          "answer": "600 pages per PDF; 100 pages on models with a 200K-token context window."
+        },
+        {
+          "query": "base64 size overhead",
+          "answer": "Base64 makes binary data about 33% larger, so a 24 MB file is about 32 MB once encoded."
+        }
+      ],
+      "avoid": [
+        {
+          "approach": "Resending the same large PDF as base64 on every turn",
+          "symptom": "The body grows past 32 MB and returns 413",
+          "alternative": "Upload once with the Files API and send the `file_id`."
+        },
+        {
+          "approach": "Sending images above the model's maximum resolution",
+          "symptom": "More bytes toward the 32 MB limit",
+          "alternative": "Resize to at most 2576 px on the long edge (high-res models)."
+        }
+      ],
+      "related_slugs": [
+        "claude-api-prompt-is-too-long-context-window-limit",
+        "claude-api-429-rate-limit-error-vs-529-overloaded-error"
+      ],
+      "url": "https://informai.vercel.app/claude-api-413-request-too-large/",
+      "markdown_url": "https://informai.vercel.app/claude-api-413-request-too-large.md"
+    },
+    {
+      "slug": "claude-api-429-rate-limit-error-vs-529-overloaded-error",
+      "topic": "llm-api",
+      "category": "comparison",
+      "query_title": "Claude API 429 rate_limit_error vs 529 overloaded_error: what is the difference?",
+      "direct_answer": "A 429 `rate_limit_error` means your organization exceeded its own limits (requests, input tokens or output tokens per minute) or its monthly spend cap. A 529 `overloaded_error` means the Anthropic API is temporarily over capacity, independent of your usage. The official SDKs retry both automatically, 2 retries by default.",
+      "last_verified": "2026-12-05",
+      "scope": {
+        "target": "Anthropic Claude API, Messages endpoint (`POST /v1/messages`)",
+        "versions": "Current API and official SDKs as documented on 2026-12-05",
+        "environment": "Checked against Anthropic's API error and rate-limit reference; not reproduced with live requests"
+      },
+      "facts_table": [
+        {
+          "parameter": "HTTP 429 error type",
+          "value": "`rate_limit_error`",
+          "notes": "Causes: RPM, ITPM or OTPM exceeded, or the usage tier's monthly spend cap."
+        },
+        {
+          "parameter": "Spend cap reached",
+          "value": "429 with `error.details.error_code` = `enforced_spend_limit_reached`",
+          "notes": "Retrying does not help; requests fail until access resumes or the tier is raised."
+        },
+        {
+          "parameter": "HTTP 529 error type",
+          "value": "`overloaded_error`",
+          "notes": "Service-wide capacity; not caused by your request volume."
+        },
+        {
+          "parameter": "Rate-limit headers",
+          "value": "`anthropic-ratelimit-{requests|tokens|input-tokens|output-tokens}-{limit|remaining|reset}`",
+          "notes": "`-reset` is an RFC 3339 timestamp."
+        },
+        {
+          "parameter": "Wait hint on 429",
+          "value": "`retry-after` header",
+          "notes": "Seconds to wait before retrying."
+        },
+        {
+          "parameter": "SDK automatic retries",
+          "value": "`max_retries` / `maxRetries` = 2",
+          "notes": "Applies to both 429 and 529. Do not wrap the SDK in another retry loop."
+        },
+        {
+          "parameter": "Error inside a stream",
+          "value": "Not retried by the SDK",
+          "notes": "Arrives as a stream error event (status 200 or unset); branch on its `type`."
+        },
+        {
+          "parameter": "Python exception classes",
+          "value": "`RateLimitError` (429), `OverloadedError` (529)",
+          "notes": "`InternalServerError` (>=500) also matches 529: catch `OverloadedError` first."
+        }
+      ],
+      "works_when": [
+        "429 is a per-minute limit: waiting until `retry-after` or the `-reset` time clears it.",
+        "529 is transient: SDK backoff retries usually succeed; spreading requests over time reduces repeats."
+      ],
+      "fails_when": [
+        "A 429 caused by the monthly spend cap does not clear by waiting minutes; check `error_code`.",
+        "Errors raised mid-stream skip SDK retries; your code must handle them.",
+        "Exact per-tier limit values change over time and are not listed here; read them from the response headers or the Console."
+      ],
+      "steps_or_fix": [
+        "Read `error.type` (and `error.details.error_code` if present) from the response or SDK exception.",
+        "On `rate_limit_error`: compare `anthropic-ratelimit-*-remaining` headers to find which limit (requests, input or output tokens) ran out, then reduce that rate or raise your tier.",
+        "On `enforced_spend_limit_reached`: raise the usage tier or wait for access to resume; do not retry in a loop.",
+        "On `overloaded_error`: let the SDK retry; if it persists, queue requests, spread them over time, or try another model.",
+        "Tune retries with `max_retries` instead of writing your own retry loop."
+      ],
+      "minimal_example": "import anthropic\nclient = anthropic.Anthropic(max_retries=4)\ntry:\n    client.messages.create(model=\"claude-opus-5-5\", max_tokens=1024,\n                           messages=[{\"role\": \"user\", \"content\": \"hi\"}])\nexcept anthropic.RateLimitError as e:      # 429 after retries\n    print(\"rate limited:\", e.response.headers.get(\"retry-after\"))\nexcept anthropic.OverloadedError:          # 529 after retries\n    print(\"API overloaded, queue and retry later\")",
+      "sources": [
+        {
+          "title": "Anthropic API: Errors",
+          "url": "https://platform.claude.com/docs/en/api/errors"
+        },
+        {
+          "title": "Anthropic API: Rate limits",
+          "url": "https://platform.claude.com/docs/en/api/rate-limits"
+        }
+      ],
+      "sub_queries": [
+        {
+          "query": "anthropic retry-after header",
+          "answer": "Sent with 429 responses: the number of seconds to wait before retrying."
+        },
+        {
+          "query": "anthropic sdk max_retries default",
+          "answer": "2 in the official SDKs, which retry 429 and 529 automatically. Change it with `max_retries` / `maxRetries`."
+        },
+        {
+          "query": "enforced_spend_limit_reached",
+          "answer": "A 429 whose `error.details.error_code` is `enforced_spend_limit_reached` is the monthly spend cap; waiting minutes does not clear it."
+        }
+      ],
+      "avoid": [
+        {
+          "approach": "Writing your own retry loop around the SDK call",
+          "symptom": "Requests multiply (SDK retries × your retries), producing more 429s",
+          "alternative": "Set `max_retries` on the client."
+        },
+        {
+          "approach": "Retrying a spend-cap 429 in a loop",
+          "symptom": "Every retry fails until access resumes",
+          "alternative": "Check `error_code`; raise the usage tier."
+        },
+        {
+          "approach": "Matching on the error message text",
+          "symptom": "Breaks when Anthropic rewords messages",
+          "alternative": "Branch on status, `error.type` or `error.details.error_code`."
+        }
+      ],
+      "related_slugs": [
+        "claude-api-413-request-too-large",
+        "claude-api-prompt-is-too-long-context-window-limit"
+      ],
+      "url": "https://informai.vercel.app/claude-api-429-rate-limit-error-vs-529-overloaded-error/",
+      "markdown_url": "https://informai.vercel.app/claude-api-429-rate-limit-error-vs-529-overloaded-error.md"
+    },
+    {
+      "slug": "claude-api-prompt-is-too-long-context-window-limit",
+      "topic": "llm-api",
+      "category": "limit",
+      "query_title": "Claude API \"prompt is too long\" error: what is the context window limit?",
+      "direct_answer": "The Claude API returns HTTP 400 `invalid_request_error` with a message containing \"prompt is too long\" when input exceeds the model's context window. Current models (Opus 5.5, Sonnet 5.5, Haiku 5.5) have 1M-token windows; Claude Haiku 4.5 has 200K. Count tokens with `count_tokens` before sending, then trim, split or compact the conversation.",
+      "last_verified": "2026-12-05",
+      "scope": {
+        "target": "Anthropic Claude API, Messages endpoint",
+        "versions": "Models listed in Anthropic's model table as of 2026-12-05",
+        "environment": "Checked against Anthropic's API reference; not reproduced with live requests"
+      },
+      "facts_table": [
+        {
+          "parameter": "Status / type",
+          "value": "400 `invalid_request_error`",
+          "notes": "Not 413; 413 `request_too_large` is about request bytes, not tokens."
+        },
+        {
+          "parameter": "Context window: Opus 5.5, Opus 5, Sonnet 5.5, Sonnet 5, Haiku 5.5",
+          "value": "1,000,000 tokens",
+          "notes": "Also Opus 4.6–4.8 and Sonnet 4.6."
+        },
+        {
+          "parameter": "Context window: Claude Haiku 4.5",
+          "value": "200,000 tokens",
+          "notes": "Previous-generation Haiku, still served."
+        },
+        {
+          "parameter": "Live lookup",
+          "value": "`GET /v1/models/{id}` → `max_input_tokens`",
+          "notes": "There is no `context_window` field."
+        },
+        {
+          "parameter": "Pre-flight count",
+          "value": "`POST /v1/messages/count_tokens`",
+          "notes": "Model-specific; `tiktoken` undercounts Claude tokens."
+        },
+        {
+          "parameter": "Window filled during generation",
+          "value": "`stop_reason: \"model_context_window_exceeded\"`",
+          "notes": "HTTP 200, distinct from the 400 error and from `max_tokens`."
+        },
+        {
+          "parameter": "Server-side compaction (beta)",
+          "value": "Header `compact-2026-01-12`; default trigger 150K tokens",
+          "notes": "Summarizes earlier turns automatically for long conversations."
+        }
+      ],
+      "works_when": [
+        "The token count from `count_tokens` for the exact request (system, tools, messages, images, documents) is below `max_input_tokens`.",
+        "Long agent loops use compaction or context editing to keep history bounded."
+      ],
+      "fails_when": [
+        "Token counts differ between model generations: newer tokenizers count the same text as up to ~30–35% more tokens than Sonnet 4.6 / Haiku 4.5.",
+        "Do not parse the token numbers out of the error message; Anthropic states message text can change.",
+        "Images and PDFs add tokens that character counts do not show."
+      ],
+      "steps_or_fix": [
+        "Call `count_tokens` with the same model, system prompt, tools and messages.",
+        "If over the limit: drop or summarize old turns, remove unused tool definitions, or split documents into chunks.",
+        "For long-running conversations, enable compaction (beta) and append `response.content` unchanged each turn.",
+        "On older 200K models, switch to a 1M-context model if the input cannot be reduced."
+      ],
+      "minimal_example": "import anthropic\nclient = anthropic.Anthropic()\nn = client.messages.count_tokens(\n    model=\"claude-opus-5-5\",\n    messages=[{\"role\": \"user\", \"content\": open(\"big.txt\").read()}],\n).input_tokens\nlimit = client.models.retrieve(\"claude-opus-5-5\").max_input_tokens\nprint(n, limit, n < limit)",
+      "sources": [
+        {
+          "title": "Anthropic docs: Context windows",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+        },
+        {
+          "title": "Anthropic API: Errors",
+          "url": "https://platform.claude.com/docs/en/api/errors"
+        }
+      ],
+      "sub_queries": [
+        {
+          "query": "claude opus 5.5 context window",
+          "answer": "1,000,000 tokens. Read the live value from `GET /v1/models/claude-opus-5-5`, field `max_input_tokens`."
+        },
+        {
+          "query": "claude count tokens before sending",
+          "answer": "`POST /v1/messages/count_tokens` with the same model, system prompt, tools and messages returns `input_tokens`."
+        },
+        {
+          "query": "model_context_window_exceeded",
+          "answer": "A stop reason on an HTTP 200 response: the context window filled during generation. It is not the 400 \"prompt is too long\" error."
+        }
+      ],
+      "avoid": [
+        {
+          "approach": "Counting Claude tokens with `tiktoken`",
+          "symptom": "Undercounts by about 15-20% on typical text, more on code",
+          "alternative": "The `count_tokens` endpoint."
+        },
+        {
+          "approach": "Parsing token counts out of the error message",
+          "symptom": "Breaks when the message text changes",
+          "alternative": "Call `count_tokens` before sending."
+        },
+        {
+          "approach": "Silently truncating input to fit",
+          "symptom": "Lost content and wrong answers without any error",
+          "alternative": "Split, summarize, or enable compaction."
+        }
+      ],
+      "related_slugs": [
+        "claude-api-413-request-too-large",
+        "claude-api-stop-reason-max-tokens-truncated-output"
+      ],
+      "url": "https://informai.vercel.app/claude-api-prompt-is-too-long-context-window-limit/",
+      "markdown_url": "https://informai.vercel.app/claude-api-prompt-is-too-long-context-window-limit.md"
+    },
+    {
+      "slug": "claude-api-stop-reason-max-tokens-truncated-output",
+      "topic": "llm-api",
+      "category": "error",
+      "query_title": "Claude API response cut off with stop_reason \"max_tokens\"",
+      "direct_answer": "`stop_reason: \"max_tokens\"` means generation reached the `max_tokens` value you sent, so the response ends mid-output with HTTP 200 and no error. Raise `max_tokens` (current models allow up to 128,000) and use streaming for large values. Thinking tokens count toward the same limit.",
+      "last_verified": "2026-12-05",
+      "scope": {
+        "target": "Anthropic Claude API, Messages endpoint, official SDKs",
+        "versions": "Models and SDK defaults as documented on 2026-12-05",
+        "environment": "Checked against Anthropic's API reference; not reproduced with live requests"
+      },
+      "facts_table": [
+        {
+          "parameter": "HTTP status",
+          "value": "200",
+          "notes": "Truncation is not an error; check `stop_reason` on every response."
+        },
+        {
+          "parameter": "Max `max_tokens`: Opus 5.5/5, Sonnet 5.5/5, Haiku 5.5, Opus 4.6–4.8, Sonnet 4.6",
+          "value": "128,000",
+          "notes": "Claude Haiku 4.5: 64,000. Higher values return 400."
+        },
+        {
+          "parameter": "Large values without streaming",
+          "value": "SDKs require streaming",
+          "notes": "Anthropic suggests ~16,000 for non-streaming requests to stay under HTTP timeouts."
+        },
+        {
+          "parameter": "SDK default timeout",
+          "value": "10 minutes",
+          "notes": "Python and TypeScript; retried requests can take longer in total."
+        },
+        {
+          "parameter": "Thinking tokens",
+          "value": "Count toward `max_tokens`",
+          "notes": "With thinking on, a low cap can be spent before any visible text."
+        },
+        {
+          "parameter": "`max_tokens: 0`",
+          "value": "Allowed: `content: []`, `stop_reason: \"max_tokens\"`",
+          "notes": "Used to pre-warm the prompt cache; no output tokens billed."
+        },
+        {
+          "parameter": "Related stop reason",
+          "value": "`model_context_window_exceeded`",
+          "notes": "Context window full, not your output cap."
+        }
+      ],
+      "works_when": [
+        "The cap is the only reason for truncation: raising `max_tokens` lets the model finish.",
+        "Responses above ~16K tokens are requested with `.stream()` and `.get_final_message()` / `.finalMessage()`."
+      ],
+      "fails_when": [
+        "Retrying with the same `max_tokens` usually truncates again at the same point.",
+        "`max_tokens` above the model's output limit returns HTTP 400.",
+        "Truncated JSON or tool input is invalid; validate before using it."
+      ],
+      "steps_or_fix": [
+        "Check `response.stop_reason` before reading content.",
+        "Raise `max_tokens` (64,000 is Anthropic's suggested start for agentic work).",
+        "Switch to streaming for large outputs: `client.messages.stream(...)` then `get_final_message()`.",
+        "If thinking consumes the budget, lower `output_config.effort` or raise `max_tokens`."
+      ],
+      "minimal_example": "with client.messages.stream(model=\"claude-opus-5-5\", max_tokens=64000,\n                            messages=msgs) as s:\n    msg = s.get_final_message()\nif msg.stop_reason == \"max_tokens\":\n    print(\"truncated: raise max_tokens\")",
+      "sources": [
+        {
+          "title": "Anthropic docs: Handling stop reasons",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons"
+        }
+      ],
+      "sub_queries": [
+        {
+          "query": "claude max output tokens",
+          "answer": "128,000 on Opus 5.5/5, Sonnet 5.5/5, Haiku 5.5 and Opus 4.6–4.8; 64,000 on Haiku 4.5."
+        },
+        {
+          "query": "anthropic sdk streaming required large max_tokens",
+          "answer": "The SDKs require streaming for very large `max_tokens`; about 16,000 keeps non-streaming requests under HTTP timeouts."
+        },
+        {
+          "query": "claude max_tokens 0",
+          "answer": "Allowed: returns empty content with `stop_reason: \"max_tokens\"`. It is used to pre-warm the prompt cache."
+        }
+      ],
+      "avoid": [
+        {
+          "approach": "Retrying with the same `max_tokens`",
+          "symptom": "Truncates again at about the same point",
+          "alternative": "Raise `max_tokens` or ask for less output."
+        },
+        {
+          "approach": "Continuing with an assistant prefill",
+          "symptom": "Prefill returns 400 on current models (Opus 5.5, Sonnet 5.5, Haiku 5.5)",
+          "alternative": "Raise `max_tokens`; stream large outputs."
+        },
+        {
+          "approach": "Very large `max_tokens` without streaming",
+          "symptom": "SDK refuses the request or it hits the HTTP timeout",
+          "alternative": "`client.messages.stream()` + `get_final_message()`."
+        }
+      ],
+      "matrix": {
+        "cause": "Generation reached the `max_tokens` value in the request; thinking tokens count toward it.",
+        "fix": "Raise `max_tokens` (up to 128,000) and stream large responses."
+      },
+      "related_slugs": [
+        "claude-api-prompt-is-too-long-context-window-limit"
+      ],
+      "url": "https://informai.vercel.app/claude-api-stop-reason-max-tokens-truncated-output/",
+      "markdown_url": "https://informai.vercel.app/claude-api-stop-reason-max-tokens-truncated-output.md"
+    },
+    {
+      "slug": "claude-opus-5-vs-opus-5-5-breaking-changes",
+      "topic": "llm-api",
+      "category": "changelog",
+      "query_title": "Claude Opus 5 to Opus 5.5: what breaks when you switch the model ID",
+      "direct_answer": "Switching from `claude-opus-5` to `claude-opus-5-5` breaks four things: disabled thinking returns 400 at every effort level, forced `tool_choice` `any`/`tool` returns 400, `computer_20251124` is rejected on the Claude API and Google Cloud, and thinking blocks are bound to the model and conversation. Default effort also drops from `high` to `medium`.",
+      "last_verified": "2026-12-05",
+      "scope": {
+        "target": "Anthropic Messages API requests moving from `claude-opus-5` to `claude-opus-5-5`",
+        "versions": "Claude Opus 5 and Claude Opus 5.5 as documented on 2026-12-05",
+        "environment": "Checked against Anthropic's migration reference; not reproduced with live requests"
+      },
+      "changes": [
+        {
+          "area": "Disable thinking",
+          "before": "`thinking: {type: \"disabled\"}` accepted at effort `high` or below",
+          "after": "400 at every effort level",
+          "breaks": "Requests that turned thinking off for latency fail",
+          "fix": "Omit `thinking`; lower `output_config.effort` (e.g. `low`)"
+        },
+        {
+          "area": "Default effort",
+          "before": "`high`",
+          "after": "`medium`",
+          "breaks": "Same prompt, less reasoning: depth can drop without any error",
+          "fix": "Set `output_config.effort` explicitly and re-run evals"
+        },
+        {
+          "area": "Forced tool use",
+          "before": "`tool_choice` `any` / `tool` accepted",
+          "after": "400 \"not supported for this model\"",
+          "breaks": "Pipelines forcing a tool call to get JSON fail",
+          "fix": "`auto` + `strict: true`, or structured outputs (`output_config.format`)"
+        },
+        {
+          "area": "Computer use tool",
+          "before": "`computer_20251124`",
+          "after": "400 on Claude API and Google Cloud; use `computer_toolset_20260801`",
+          "breaks": "Computer-use agents fail on the first request",
+          "fix": "Switch to the toolset and handle member tool calls (`name` is the action)"
+        },
+        {
+          "area": "Replayed thinking blocks",
+          "before": "Readable after a model switch",
+          "after": "Bound to model and conversation; editing earlier history invalidates them",
+          "breaks": "Harnesses that edit history get 400 \"bound to a different conversation\" (enforced for accounts created on or after 2026-08-31)",
+          "fix": "Keep history append-only, or `prefix_mismatch_behavior: \"drop_block\"` (beta)"
+        },
+        {
+          "area": "Price per million tokens",
+          "before": "$5 input / $25 output",
+          "after": "$4 input / $20 output",
+          "breaks": "Nothing; cost estimates change",
+          "fix": "Update cost dashboards"
+        }
+      ],
+      "facts_table": [
+        {
+          "parameter": "Context window",
+          "value": "1M tokens (both)",
+          "notes": "Unchanged."
+        },
+        {
+          "parameter": "Max output",
+          "value": "128K tokens (both)",
+          "notes": "Unchanged."
+        },
+        {
+          "parameter": "Tokenizer",
+          "value": "Same",
+          "notes": "Token counts do not change between the two."
+        },
+        {
+          "parameter": "`budget_tokens`",
+          "value": "400 on both",
+          "notes": "Already removed on Claude Opus 5."
+        },
+        {
+          "parameter": "Fast mode on Opus 5.5",
+          "value": "`speed: \"fast\"`, $8 / $40 per MTok, no beta header",
+          "notes": "On Opus 5 it is a research preview behind the `fast-mode-2026-02-01` beta."
+        },
+        {
+          "parameter": "Text between tool calls",
+          "value": "Returned as `thinking` blocks, empty by default",
+          "notes": "Set `display: \"updates\"` (beta) to receive progress notes."
+        }
+      ],
+      "sub_queries": [
+        {
+          "query": "claude opus 5.5 disable thinking",
+          "answer": "Not possible: `{type: \"disabled\"}` returns 400 at every effort level. Omit `thinking` and use `output_config.effort: \"low\"`."
+        },
+        {
+          "query": "claude opus 5.5 default effort",
+          "answer": "`medium`, one level below Claude Opus 5's `high`. Set `output_config.effort` explicitly when migrating."
+        },
+        {
+          "query": "claude opus 5.5 tool_choice any 400",
+          "answer": "Forced `tool_choice` `any` and `tool` are rejected. Use `auto` with `strict: true` tools, or structured outputs."
+        }
+      ],
+      "works_when": [
+        "Requests omit `thinking` or send `{type: \"adaptive\"}`, set effort explicitly, and use `tool_choice: auto`.",
+        "History is append-only: earlier messages, system prompt and tools are not edited between turns."
+      ],
+      "fails_when": [
+        "On Amazon Bedrock, `computer_20251124` is still accepted; the computer-use change applies to the Claude API and Google Cloud.",
+        "A fallback to Claude Opus 5 runs without the Opus 5.5 thinking blocks; Opus 5 cannot read them.",
+        "Prompts tuned for Opus 5 at `high` effort may need re-tuning; quality changes are not measured on this page."
+      ],
+      "avoid": [
+        {
+          "approach": "Keeping `thinking: {type: \"disabled\"}` for lower latency",
+          "symptom": "400 on every request",
+          "alternative": "Omit `thinking`; `output_config.effort: \"low\"`."
+        },
+        {
+          "approach": "Swapping only the model ID",
+          "symptom": "Default effort drops to `medium`; answers get shallower",
+          "alternative": "Set effort explicitly and re-run your evals."
+        },
+        {
+          "approach": "Forcing a tool call to get JSON output",
+          "symptom": "400: tool_choice type \"tool\" and \"any\" are not supported",
+          "alternative": "Structured outputs with `output_config.format`."
+        }
+      ],
+      "steps_or_fix": [
+        "Search the code for `\"disabled\"`, `budget_tokens`, `tool_choice` and `computer_20251124`.",
+        "Remove disabled thinking; set `output_config.effort` on every request.",
+        "Replace forced tool choice with `auto` + `strict: true` or structured outputs.",
+        "Move computer use to `computer_toolset_20260801`.",
+        "Make conversation history append-only, then change the model ID to `claude-opus-5-5` and run your evals."
+      ],
+      "minimal_example": "client.messages.create(\n    model=\"claude-opus-5-5\",\n    max_tokens=16000,\n    output_config={\"effort\": \"high\"},   # default would be \"medium\"\n    # no thinking={\"type\": \"disabled\"}: 400 on Opus 5.5\n    tool_choice={\"type\": \"auto\"},        # \"any\"/\"tool\": 400\n    tools=tools, messages=messages,\n)",
+      "sources": [
+        {
+          "title": "Anthropic docs: Models overview",
+          "url": "https://platform.claude.com/docs/en/about-claude/models/overview"
+        }
+      ],
+      "related_slugs": [
+        "claude-api-stop-reason-max-tokens-truncated-output",
+        "claude-api-429-rate-limit-error-vs-529-overloaded-error"
+      ],
+      "url": "https://informai.vercel.app/claude-opus-5-vs-opus-5-5-breaking-changes/",
+      "markdown_url": "https://informai.vercel.app/claude-opus-5-vs-opus-5-5-breaking-changes.md"
+    },
+    {
+      "slug": "cannot-use-import-statement-outside-a-module",
+      "topic": "nodejs",
+      "category": "error",
+      "query_title": "SyntaxError: Cannot use import statement outside a module",
+      "direct_answer": "Node.js parsed the file as CommonJS, where `import` is not allowed. Since Node.js 22.7.0 and 20.19.0, a `.js` file with no \"type\" in package.json is re-parsed as ESM automatically, so the error now appears when the file is `.cjs`, the package says \"type\": \"commonjs\", or detection is disabled. Rename to `.mjs` or set \"type\": \"module\".",
+      "last_verified": "2026-12-05",
+      "scope": {
+        "target": "`import` statements in files Node.js loads as CommonJS",
+        "versions": "Behavior reproduced on Node.js 26.14.0; version boundaries from the Node.js changelog",
+        "environment": "macOS (Darwin 25), plain `node` CLI, no TypeScript, bundler or test runner"
+      },
+      "facts_table": [
+        {
+          "parameter": "`.js`, package.json without \"type\"",
+          "value": "Runs as ESM after a failed CommonJS parse",
+          "notes": "Warning MODULE_TYPELESS_PACKAGE_JSON: \"This incurs a performance overhead\". Verified 26.14.0."
+        },
+        {
+          "parameter": "`.cjs` file",
+          "value": "SyntaxError",
+          "notes": "Extension forces CommonJS. Verified."
+        },
+        {
+          "parameter": "\"type\": \"commonjs\" in package.json",
+          "value": "SyntaxError",
+          "notes": "Explicit type disables detection. Verified."
+        },
+        {
+          "parameter": "`--no-experimental-detect-module`",
+          "value": "SyntaxError",
+          "notes": "Verified on 26.14.0."
+        },
+        {
+          "parameter": "`require` and `import` in one `.js` file",
+          "value": "ReferenceError: require is not defined in ES module scope",
+          "notes": "Detection picks ESM, then `require` fails. Verified."
+        },
+        {
+          "parameter": "Syntax detection on by default",
+          "value": "Node.js 22.7.0+, 20.19.0+",
+          "notes": "Older versions always throw for `.js` without \"type\": \"module\"."
+        }
+      ],
+      "works_when": [
+        "The file is `.mjs`, or the nearest package.json has \"type\": \"module\".",
+        "Node.js is 22.7.0+ or 20.19.0+ and the `.js` file uses only ESM syntax with no \"type\" field set."
+      ],
+      "fails_when": [
+        "The file mixes `require()` and `import`: pick one module system per file.",
+        "Jest, ts-node or another tool with its own loader runs the file: its configuration decides, not Node's detection (not tested here).",
+        "TypeScript compiled with `\"module\": \"commonjs\"` emits `require`; the error then points to the uncompiled source being run directly."
+      ],
+      "steps_or_fix": [
+        "Check the nearest package.json for \"type\" and the file extension.",
+        "For an ESM project: add \"type\": \"module\" to package.json (also removes the reparse warning).",
+        "For a single file: rename it to `.mjs`.",
+        "To stay CommonJS: replace `import x from 'y'` with `const x = require('y')`.",
+        "Never mix both syntaxes in one file."
+      ],
+      "minimal_example": "$ echo 'import fs from \"node:fs\";' > c.cjs && node c.cjs\nSyntaxError: Cannot use import statement outside a module\n$ mv c.cjs c.mjs && node c.mjs      # runs",
+      "sources": [
+        {
+          "title": "Node.js docs: Determining module system",
+          "url": "https://nodejs.org/api/packages.html#determining-module-system"
+        }
+      ],
+      "sub_queries": [
+        {
+          "query": "MODULE_TYPELESS_PACKAGE_JSON warning",
+          "answer": "Node.js re-parsed a `.js` file as ESM because package.json has no \"type\". Add \"type\": \"module\" to remove the warning and the second parse."
+        },
+        {
+          "query": "require is not defined in ES module scope",
+          "answer": "The file was loaded as ESM, where `require` does not exist. Use `import`, or create it with `createRequire(import.meta.url)`."
+        },
+        {
+          "query": "node detect module default version",
+          "answer": "Automatic ESM syntax detection is on by default from Node.js 22.7.0 and 20.19.0."
+        }
+      ],
+      "avoid": [
+        {
+          "approach": "Mixing `require()` and `import` in one file",
+          "symptom": "ReferenceError: require is not defined in ES module scope",
+          "alternative": "One module system per file; `createRequire` if you must load CommonJS."
+        },
+        {
+          "approach": "Renaming the file to `.cjs` to silence the warning",
+          "symptom": "SyntaxError: Cannot use import statement outside a module",
+          "alternative": "Rename to `.mjs` or set \"type\": \"module\"."
+        }
+      ],
+      "matrix": {
+        "cause": "A file loaded as CommonJS (`.cjs`, \"type\": \"commonjs\" or detection off) contains `import`.",
+        "fix": "Rename to `.mjs` or set \"type\": \"module\"; or switch the file to `require()`."
+      },
+      "related_slugs": [
+        "err-require-esm-require-of-es-module-not-supported",
+        "dirname-is-not-defined-in-es-module-scope"
+      ],
+      "url": "https://informai.vercel.app/cannot-use-import-statement-outside-a-module/",
+      "markdown_url": "https://informai.vercel.app/cannot-use-import-statement-outside-a-module.md"
+    },
+    {
+      "slug": "dirname-is-not-defined-in-es-module-scope",
+      "topic": "nodejs",
+      "category": "error",
+      "query_title": "ReferenceError: __dirname is not defined in ES module scope",
+      "direct_answer": "ES modules do not have the CommonJS variables `__dirname` and `__filename`. On Node.js 20.11.0+ and 21.2.0+ use `import.meta.dirname` and `import.meta.filename`. On older versions compute them with `dirname(fileURLToPath(import.meta.url))`.",
+      "last_verified": "2026-12-05",
+      "scope": {
+        "target": "`.mjs` files and `.js` files in packages with \"type\": \"module\"",
+        "versions": "Reproduced on Node.js 26.14.0; `import.meta.dirname` availability from the Node.js changelog",
+        "environment": "macOS (Darwin 25), plain `node` CLI"
+      },
+      "facts_table": [
+        {
+          "parameter": "`__dirname` in ESM",
+          "value": "ReferenceError",
+          "notes": "Same for `__filename`, `require`, `module`, `exports`."
+        },
+        {
+          "parameter": "`import.meta.dirname`",
+          "value": "Absolute directory path",
+          "notes": "Added in 21.2.0 and 20.11.0. Verified output on 26.14.0."
+        },
+        {
+          "parameter": "`import.meta.filename`",
+          "value": "Absolute file path",
+          "notes": "Symlinks are resolved."
+        },
+        {
+          "parameter": "Fallback for older Node.js",
+          "value": "`dirname(fileURLToPath(import.meta.url))`",
+          "notes": "Works on every Node.js version with ESM. Verified identical output."
+        },
+        {
+          "parameter": "`import.meta.dirname` for non-file URLs",
+          "value": "Not defined",
+          "notes": "Only present for modules loaded from `file:` URLs."
+        }
+      ],
+      "works_when": [
+        "The module is loaded from the local filesystem (`file:` URL).",
+        "Node.js is 20.11.0+ / 21.2.0+ for `import.meta.dirname`; any ESM-capable version for the `fileURLToPath` fallback."
+      ],
+      "fails_when": [
+        "Code is bundled for the browser or an edge runtime: `import.meta.dirname` does not exist there and paths have no meaning.",
+        "Bundlers may rewrite or not support `import.meta.dirname`; check the bundler's documentation (not tested here).",
+        "TypeScript needs `@types/node` recent enough to declare `import.meta.dirname`, otherwise it reports a type error."
+      ],
+      "steps_or_fix": [
+        "Replace `__dirname` with `import.meta.dirname` and `__filename` with `import.meta.filename`.",
+        "If you support Node.js older than 20.11.0, use the `fileURLToPath` fallback instead.",
+        "Build paths with `path.join(import.meta.dirname, 'file.txt')`.",
+        "If you need `require`, create it with `createRequire(import.meta.url)` from `node:module`."
+      ],
+      "minimal_example": "// f.mjs\nconsole.log(import.meta.dirname);   // /path/to/dir\n\n// fallback for older Node.js\nimport { fileURLToPath } from 'node:url';\nimport { dirname } from 'node:path';\nconst __dirname = dirname(fileURLToPath(import.meta.url));",
+      "sources": [
+        {
+          "title": "Node.js docs: import.meta.dirname",
+          "url": "https://nodejs.org/api/esm.html#importmetadirname"
+        }
+      ],
+      "sub_queries": [
+        {
+          "query": "import.meta.dirname node version",
+          "answer": "Available from Node.js 20.11.0 and 21.2.0; it holds the module's directory as an absolute path."
+        },
+        {
+          "query": "__filename in ES module",
+          "answer": "Use `import.meta.filename`, or `fileURLToPath(import.meta.url)` on older Node.js."
+        },
+        {
+          "query": "createRequire in ES module",
+          "answer": "`import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);` gives a working `require` inside ESM."
+        }
+      ],
+      "avoid": [
+        {
+          "approach": "`new URL('.', import.meta.url).pathname`",
+          "symptom": "Spaces stay percent-encoded (`%20`); Windows paths get a leading `/C:`",
+          "alternative": "`fileURLToPath(new URL('.', import.meta.url))` or `import.meta.dirname`."
+        },
+        {
+          "approach": "`process.cwd()` as a replacement",
+          "symptom": "Returns the directory Node.js was started from, not the module's directory",
+          "alternative": "`import.meta.dirname`."
+        }
+      ],
+      "matrix": {
+        "cause": "`__dirname` and `__filename` exist only in CommonJS; ES modules do not define them.",
+        "fix": "Use `import.meta.dirname` (Node.js 20.11+) or `dirname(fileURLToPath(import.meta.url))`."
+      },
+      "related_slugs": [
+        "cannot-use-import-statement-outside-a-module"
+      ],
+      "url": "https://informai.vercel.app/dirname-is-not-defined-in-es-module-scope/",
+      "markdown_url": "https://informai.vercel.app/dirname-is-not-defined-in-es-module-scope.md"
+    },
+    {
+      "slug": "eaddrinuse-address-already-in-use",
+      "topic": "nodejs",
+      "category": "error",
+      "query_title": "Error: listen EADDRINUSE: address already in use :::3000",
+      "direct_answer": "Another process is already listening on that port, so the operating system refuses Node.js `listen()`. Find the process with `lsof -nP -iTCP:3000 -sTCP:LISTEN` (macOS/Linux) and stop it, or start your server on a different port. Without an `error` handler on the server, Node.js throws and the process exits.",
+      "last_verified": "2026-12-05",
+      "scope": {
+        "target": "`server.listen()` in node:http / node:net and frameworks built on them",
+        "versions": "Reproduced on Node.js 26.14.0",
+        "environment": "macOS (Darwin 25); Linux and Windows commands listed but not run"
+      },
+      "facts_table": [
+        {
+          "parameter": "`err.code`",
+          "value": "`EADDRINUSE`",
+          "notes": "`err.syscall` = `listen`."
+        },
+        {
+          "parameter": "`err.errno`",
+          "value": "-48 on macOS",
+          "notes": "OS-specific; Linux uses -98. Branch on `code`, not `errno`."
+        },
+        {
+          "parameter": "`:::3000` in the message",
+          "value": "IPv6 any-address `::`, port 3000",
+          "notes": "Default when no host is passed to `listen()`."
+        },
+        {
+          "parameter": "`127.0.0.1:3997` and `::1:3997`",
+          "value": "Both bind successfully",
+          "notes": "Verified: different addresses on the same port do not conflict."
+        },
+        {
+          "parameter": "`listen(0)`",
+          "value": "OS picks a free port",
+          "notes": "Read it with `server.address().port`."
+        },
+        {
+          "parameter": "Find owner (macOS/Linux)",
+          "value": "`lsof -nP -iTCP:3000 -sTCP:LISTEN`",
+          "notes": "Verified on macOS. Linux alternative: `ss -ltnp 'sport = :3000'`. Windows: `netstat -ano | findstr :3000`."
+        }
+      ],
+      "works_when": [
+        "The port is held by a process you own: stopping it frees the port immediately.",
+        "The app reads its port from an environment variable (e.g. `PORT`), so you can pick another without code changes."
+      ],
+      "fails_when": [
+        "The port belongs to another user or a system service: `lsof` may need `sudo`, and killing it can break that service.",
+        "A file watcher (nodemon, `--watch`) restarts the app before the old process closed its socket: the error repeats on each restart.",
+        "Docker or a VM publishes the port: the owner is the container runtime, not a Node.js process."
+      ],
+      "steps_or_fix": [
+        "Find the owning process: `lsof -nP -iTCP:3000 -sTCP:LISTEN`.",
+        "Stop it: `kill <PID>` (use `kill -9 <PID>` only if it does not exit).",
+        "Or use another port: `PORT=3001 node server.js`.",
+        "Handle the error in code: `server.on('error', e => { if (e.code === 'EADDRINUSE') ... })`."
+      ],
+      "minimal_example": "const http = require('node:http');\nconst server = http.createServer();\nserver.on('error', (e) => {\n  if (e.code === 'EADDRINUSE') console.error('Port busy:', e.message);\n});\nserver.listen(3000);",
+      "sources": [
+        {
+          "title": "Node.js docs: server.listen()",
+          "url": "https://nodejs.org/api/net.html#serverlisten"
+        }
+      ],
+      "sub_queries": [
+        {
+          "query": "find process using port mac",
+          "answer": "`lsof -nP -iTCP:3000 -sTCP:LISTEN` shows the PID listening on port 3000 (verified on macOS)."
+        },
+        {
+          "query": "node listen on random free port",
+          "answer": "`server.listen(0)` lets the OS pick a free port; read it with `server.address().port`."
+        },
+        {
+          "query": "EADDRINUSE errno",
+          "answer": "`err.errno` is -48 on macOS and -98 on Linux. Compare `err.code === 'EADDRINUSE'` instead."
+        }
+      ],
+      "avoid": [
+        {
+          "approach": "`kill -9` on whatever PID `lsof` prints without reading it",
+          "symptom": "Can stop a system service or another user's app",
+          "alternative": "Check the COMMAND column, then `kill <PID>`."
+        },
+        {
+          "approach": "Running the server with `sudo`",
+          "symptom": "Still EADDRINUSE: the port is taken, not restricted",
+          "alternative": "Free the port or choose another one."
+        }
+      ],
+      "matrix": {
+        "cause": "Another process already listens on the same address and port.",
+        "fix": "Find it with `lsof -nP -iTCP:<port> -sTCP:LISTEN` and stop it, or use another port."
+      },
+      "related_slugs": [],
+      "url": "https://informai.vercel.app/eaddrinuse-address-already-in-use/",
+      "markdown_url": "https://informai.vercel.app/eaddrinuse-address-already-in-use.md"
+    },
+    {
+      "slug": "err-require-esm-require-of-es-module-not-supported",
+      "topic": "nodejs",
+      "category": "error",
+      "query_title": "Error [ERR_REQUIRE_ESM]: require() of ES Module not supported",
+      "direct_answer": "Since Node.js 22.12.0 and 20.19.0, `require()` loads synchronous ES modules by default, so ERR_REQUIRE_ESM now appears mainly on older Node versions or with `--no-experimental-require-module`. An ES module graph containing top-level await throws ERR_REQUIRE_ASYNC_MODULE instead. Fix it by upgrading Node, using `await import()`, or converting the caller to ESM.",
+      "last_verified": "2026-12-05",
+      "scope": {
+        "target": "CommonJS code calling `require()` on an ES module (.mjs or package with \"type\": \"module\")",
+        "versions": "Node.js 18–26; behavior reproduced on Node.js 26.14.0 only",
+        "environment": "macOS (Darwin 25), plain `node` CLI, no bundler or test runner"
+      },
+      "facts_table": [
+        {
+          "parameter": "`require(esm)` enabled by default",
+          "value": "Node.js 22.12.0+, 20.19.0+, 23.0.0+",
+          "notes": "Version numbers from the Node.js changelog; only 26.14.0 was tested here."
+        },
+        {
+          "parameter": "Node.js 18.x and earlier",
+          "value": "Always ERR_REQUIRE_ESM",
+          "notes": "No `require(esm)` support. Node.js 18 reached end of life in April 2025."
+        },
+        {
+          "parameter": "ES module with top-level await",
+          "value": "ERR_REQUIRE_ASYNC_MODULE",
+          "notes": "Message: \"require() cannot be used on an ESM graph with top-level await. Use import() instead.\" Verified 26.14.0."
+        },
+        {
+          "parameter": "`--no-experimental-require-module`",
+          "value": "Restores ERR_REQUIRE_ESM",
+          "notes": "Verified on 26.14.0 for both sync and top-level-await modules."
+        },
+        {
+          "parameter": "Return value of `require(esm)`",
+          "value": "Module namespace object",
+          "notes": "Named exports as properties; default export at `.default`. Output: `[Module: null prototype] { x: 1 }`."
+        }
+      ],
+      "works_when": [
+        "Node.js is 22.12.0+ or 20.19.0+ and the required ES module graph has no top-level await.",
+        "The caller is CommonJS (`.cjs`, or a `.js` file in a package without \"type\": \"module\")."
+      ],
+      "fails_when": [
+        "Any module in the required graph uses top-level await: ERR_REQUIRE_ASYNC_MODULE on every Node version.",
+        "Node.js is older than 20.19.0, or a 22.x release before 22.12.0, without the experimental flag.",
+        "A bundler or test runner with its own module loader (for example Jest's CommonJS runtime) resolves `require()`: its behavior is independent of the Node version and was not tested here."
+      ],
+      "steps_or_fix": [
+        "Check the runtime: `node -v`.",
+        "If below 20.19.0 / 22.12.0, upgrade to a current LTS release; `require()` of synchronous ESM then works without code changes.",
+        "If the error is ERR_REQUIRE_ASYNC_MODULE, replace `require('pkg')` with `const m = await import('pkg')` inside an async function.",
+        "Alternatively convert the caller to ESM: rename to `.mjs` or set \"type\": \"module\" in package.json and use `import`.",
+        "If you cannot upgrade or refactor, pin the dependency to its last release that ships a CommonJS build."
+      ],
+      "minimal_example": "// esm.mjs\nexport const x = 1;\n// tla.mjs\nawait Promise.resolve(); export const y = 2;\n// use.cjs\nconsole.log(require('./esm.mjs'));   // [Module: null prototype] { x: 1 }\nrequire('./tla.mjs');                 // ERR_REQUIRE_ASYNC_MODULE\n\n$ node use.cjs                                    # Node 26.14.0\n$ node --no-experimental-require-module use.cjs  # ERR_REQUIRE_ESM",
+      "sources": [
+        {
+          "title": "Node.js docs: Loading ECMAScript modules using require()",
+          "url": "https://nodejs.org/api/modules.html#loading-ecmascript-modules-using-require"
+        }
+      ],
+      "sub_queries": [
+        {
+          "query": "require esm node version",
+          "answer": "`require()` of synchronous ES modules works by default from Node.js 22.12.0 and 20.19.0, and in 23.0.0+."
+        },
+        {
+          "query": "ERR_REQUIRE_ASYNC_MODULE",
+          "answer": "Thrown when the required ES module graph uses top-level await. Use `await import()` instead (verified on Node.js 26.14.0)."
+        },
+        {
+          "query": "require esm default export",
+          "answer": "`require()` returns the module namespace object; the default export is at `.default`."
+        }
+      ],
+      "avoid": [
+        {
+          "approach": "Editing the dependency's package.json inside node_modules",
+          "symptom": "Overwritten on the next install; other callers break",
+          "alternative": "Upgrade Node.js or use `await import()` in your own code."
+        },
+        {
+          "approach": "Wrapping `require()` in try/catch to load a module with top-level await",
+          "symptom": "Always throws ERR_REQUIRE_ASYNC_MODULE",
+          "alternative": "`const m = await import('pkg')`."
+        }
+      ],
+      "matrix": {
+        "cause": "CommonJS `require()` of an ES module on Node.js older than 22.12.0 / 20.19.0, or with the feature disabled.",
+        "fix": "Upgrade Node.js, use `await import()`, or convert the caller to ESM."
+      },
+      "related_slugs": [
+        "cannot-use-import-statement-outside-a-module",
+        "dirname-is-not-defined-in-es-module-scope"
+      ],
+      "url": "https://informai.vercel.app/err-require-esm-require-of-es-module-not-supported/",
+      "markdown_url": "https://informai.vercel.app/err-require-esm-require-of-es-module-not-supported.md"
+    },
+    {
+      "slug": "nodejs-es-module-loading-changes-by-version",
+      "topic": "nodejs",
+      "category": "changelog",
+      "query_title": "Node.js 18 vs 20 vs 22 vs 26: what changed in ES module loading",
+      "direct_answer": "Node.js 22.12.0 and 20.19.0 made `require()` of synchronous ES modules work by default, and 22.7.0 / 20.19.0 run `.js` files containing `import` as ESM without \"type\": \"module\". `import.meta.dirname` exists from 20.11.0. Node.js 18 has none of these, so code written on 22+ can fail on older servers.",
+      "last_verified": "2026-12-05",
+      "scope": {
+        "target": "CommonJS/ESM interop in the plain `node` runtime",
+        "versions": "Node.js 18–26; behavior reproduced on 26.14.0, version boundaries from the Node.js changelogs",
+        "environment": "macOS (Darwin 25), plain `node` CLI, no bundler"
+      },
+      "changes": [
+        {
+          "area": "`require()` of an ES module",
+          "before": "Node.js 18, 20.0–20.18, 22.0–22.11 (no flag): ERR_REQUIRE_ESM",
+          "after": "20.19.0+, 22.12.0+, 23+: returns the module namespace object",
+          "breaks": "Code relying on `require(esm)` fails on older runtimes and CI images pinned to them",
+          "fix": "Declare `\"engines\": { \"node\": \">=20.19\" }` or use `await import()`"
+        },
+        {
+          "area": "`.js` with `import`, no \"type\" in package.json",
+          "before": "18, 20.0–20.18, 22.0–22.6: SyntaxError: Cannot use import statement outside a module",
+          "after": "20.19.0+, 22.7.0+: re-parsed as ESM with a MODULE_TYPELESS_PACKAGE_JSON warning",
+          "breaks": "Works locally on 22+, fails on 18/20 servers",
+          "fix": "Add \"type\": \"module\" explicitly"
+        },
+        {
+          "area": "`import.meta.dirname` / `import.meta.filename`",
+          "before": "Before 20.11.0 and on 21.0–21.1: `undefined`",
+          "after": "20.11.0+, 21.2.0+: absolute paths",
+          "breaks": "`path.join(import.meta.dirname, ...)` throws ERR_INVALID_ARG_TYPE on older versions",
+          "fix": "`dirname(fileURLToPath(import.meta.url))`"
+        },
+        {
+          "area": "`require()` of ESM with top-level await",
+          "before": "ERR_REQUIRE_ESM",
+          "after": "ERR_REQUIRE_ASYNC_MODULE (verified 26.14.0)",
+          "breaks": "Handlers that match only ERR_REQUIRE_ESM miss the new code",
+          "fix": "Use `await import()` for modules with top-level await"
+        }
+      ],
+      "facts_table": [
+        {
+          "parameter": "Verified runtime",
+          "value": "Node.js 26.14.0",
+          "notes": "Other version numbers come from the Node.js changelogs."
+        },
+        {
+          "parameter": "Node.js 18 end of life",
+          "value": "2025-04-30",
+          "notes": "No `require(esm)`, no syntax detection, no `import.meta.dirname`."
+        },
+        {
+          "parameter": "Node.js 20 end of life",
+          "value": "2026-04-30",
+          "notes": "20.19.0 backported `require(esm)` and syntax detection."
+        },
+        {
+          "parameter": "Turn off `require(esm)`",
+          "value": "`--no-experimental-require-module`",
+          "notes": "Restores ERR_REQUIRE_ESM (verified 26.14.0)."
+        },
+        {
+          "parameter": "Turn off syntax detection",
+          "value": "`--no-experimental-detect-module`",
+          "notes": "Restores the SyntaxError for typeless `.js` (verified 26.14.0)."
+        }
+      ],
+      "sub_queries": [
+        {
+          "query": "node 20.19 require esm",
+          "answer": "Node.js 20.19.0 backported `require()` of ES modules and module syntax detection, both enabled by default."
+        },
+        {
+          "query": "node 18 require esm",
+          "answer": "Not supported: Node.js 18 always throws ERR_REQUIRE_ESM. It reached end of life on 2025-04-30."
+        },
+        {
+          "query": "node engines field EBADENGINE",
+          "answer": "npm prints `EBADENGINE Unsupported engine` when the running Node.js does not match `\"engines\"` in package.json."
+        }
+      ],
+      "works_when": [
+        "Every environment (local, CI, servers, containers) runs Node.js 20.19.0+ or 22.12.0+.",
+        "package.json declares \"type\" and \"engines\" so behavior does not depend on detection."
+      ],
+      "fails_when": [
+        "A server or Docker base image still runs Node.js 18 or an early 20.x/22.x release.",
+        "Bundlers and test runners with their own module loaders behave independently of these Node.js changes (not tested here).",
+        "Only Node.js 26.14.0 was run for this page; intermediate versions were not tested individually."
+      ],
+      "avoid": [
+        {
+          "approach": "Testing only on your local Node.js 22+ or 26",
+          "symptom": "ERR_REQUIRE_ESM or SyntaxError on Node.js 18/20 servers",
+          "alternative": "Run CI on the minimum supported version and declare `engines`."
+        },
+        {
+          "approach": "Relying on syntax detection instead of \"type\": \"module\"",
+          "symptom": "Warning, double parse, and failure on runtimes without detection",
+          "alternative": "Declare \"type\" in package.json."
+        }
+      ],
+      "steps_or_fix": [
+        "Check every runtime: `node -v` locally, in CI and in the production image.",
+        "Declare the minimum: `\"engines\": { \"node\": \">=20.19\" }` (or `>=22.12`).",
+        "Set \"type\": \"module\" or \"commonjs\" explicitly in package.json.",
+        "Replace `__dirname` with `import.meta.dirname` only if the minimum is 20.11.0+; otherwise use `fileURLToPath`.",
+        "Load ES modules with top-level await through `await import()`."
+      ],
+      "minimal_example": "// package.json\n{\n  \"type\": \"module\",\n  \"engines\": { \"node\": \">=20.19\" }\n}",
+      "sources": [
+        {
+          "title": "Node.js 22 changelog",
+          "url": "https://github.com/nodejs/node/blob/main/doc/changelogs/CHANGELOG_V22.md"
+        },
+        {
+          "title": "Node.js 20 changelog",
+          "url": "https://github.com/nodejs/node/blob/main/doc/changelogs/CHANGELOG_V20.md"
+        }
+      ],
+      "related_slugs": [
+        "err-require-esm-require-of-es-module-not-supported",
+        "cannot-use-import-statement-outside-a-module",
+        "dirname-is-not-defined-in-es-module-scope"
+      ],
+      "url": "https://informai.vercel.app/nodejs-es-module-loading-changes-by-version/",
+      "markdown_url": "https://informai.vercel.app/nodejs-es-module-loading-changes-by-version.md"
+    },
+    {
+      "slug": "431-request-header-fields-too-large",
+      "topic": "web-platform",
+      "category": "error",
+      "query_title": "431 Request Header Fields Too Large: causes and fix",
+      "direct_answer": "HTTP 431 means the server refused the request because its headers exceed the server's size limit; the usual culprit is a large `Cookie` header. Node.js servers allow 16 KiB of headers by default (`http.maxHeaderSize` = 16384). Clear the cookies for the site, or raise the limit with `--max-http-header-size`.",
+      "last_verified": "2026-12-05",
+      "scope": {
+        "target": "HTTP/1.1 servers, especially Node.js-based dev servers",
+        "versions": "Node.js 26.14.0 measured; nginx and Apache defaults from their documentation",
+        "environment": "macOS (Darwin 25), raw TCP requests to a local node:http server"
+      },
+      "facts_table": [
+        {
+          "parameter": "Node.js default header limit",
+          "value": "16,384 bytes (16 KiB)",
+          "notes": "`require('http').maxHeaderSize`. Verified 26.14.0."
+        },
+        {
+          "parameter": "Measured threshold",
+          "value": "One 16,357-byte header → 200; 16,358 → 431",
+          "notes": "Request also had `Host` and `Connection` headers; the limit covers all headers combined."
+        },
+        {
+          "parameter": "Raise globally",
+          "value": "`node --max-http-header-size=32768`",
+          "notes": "Verified: `http.maxHeaderSize` becomes 32768. Also settable via `NODE_OPTIONS`."
+        },
+        {
+          "parameter": "Raise per server",
+          "value": "`http.createServer({ maxHeaderSize: 32768 })`",
+          "notes": "Affects only that server."
+        },
+        {
+          "parameter": "nginx on oversized headers",
+          "value": "400 \"Request Header Or Cookie Too Large\"",
+          "notes": "Not 431. Default `large_client_header_buffers 4 8k` (8 KB per line)."
+        },
+        {
+          "parameter": "Cookies on localhost",
+          "value": "Shared across all ports",
+          "notes": "Cookies ignore the port, so every local app's cookies reach every dev server on `localhost`."
+        }
+      ],
+      "works_when": [
+        "Clearing cookies for the domain (or `localhost`) shrinks the `Cookie` header below the limit.",
+        "You control the server process and can raise its header limit."
+      ],
+      "fails_when": [
+        "A proxy, CDN or load balancer in front of your app has its own lower limit: raising Node.js's limit alone does not help.",
+        "The app keeps setting large cookies: the error returns after clearing.",
+        "Very large headers come from your own code (e.g. JWTs in custom headers): fix the payload, not the limit."
+      ],
+      "steps_or_fix": [
+        "Open DevTools → Network, select the failing request, and check the size of the `Cookie` header.",
+        "Clear the site's cookies (for `localhost`, all apps you ran locally share them).",
+        "Reduce what is stored in cookies: keep a session ID, move data server-side.",
+        "If needed, raise the limit: `NODE_OPTIONS=--max-http-header-size=32768 npm run dev`."
+      ],
+      "minimal_example": "const http = require('node:http');\nconsole.log(http.maxHeaderSize);              // 16384\nhttp.createServer({ maxHeaderSize: 32768 }, (req, res) => res.end('ok'))\n    .listen(3000);\n// or for every server in the process:\n// node --max-http-header-size=32768 server.js",
+      "sources": [
+        {
+          "title": "Node.js docs: http.maxHeaderSize",
+          "url": "https://nodejs.org/api/http.html#httpmaxheadersize"
+        },
+        {
+          "title": "RFC 6585 §5: 431 Request Header Fields Too Large",
+          "url": "https://www.rfc-editor.org/rfc/rfc6585#section-5"
+        }
+      ],
+      "sub_queries": [
+        {
+          "query": "node max header size default",
+          "answer": "16,384 bytes (`http.maxHeaderSize`), verified on Node.js 26.14.0."
+        },
+        {
+          "query": "nginx request header or cookie too large",
+          "answer": "nginx answers 400, not 431, when a header exceeds `large_client_header_buffers` (default 4 × 8k)."
+        },
+        {
+          "query": "localhost cookies shared across ports",
+          "answer": "Yes. Cookies ignore the port, so every local app's cookies are sent to every server on `localhost`."
+        }
+      ],
+      "avoid": [
+        {
+          "approach": "Raising only Node.js `--max-http-header-size` behind a proxy",
+          "symptom": "The proxy or CDN still rejects the request first",
+          "alternative": "Raise the limit at every hop, or shrink the headers."
+        },
+        {
+          "approach": "Raising the limit instead of fixing growing cookies",
+          "symptom": "The error returns as cookies keep growing",
+          "alternative": "Find and fix the code that sets them."
+        }
+      ],
+      "matrix": {
+        "cause": "Request headers, usually `Cookie`, exceed the server limit (16 KiB on Node.js).",
+        "fix": "Clear the site's cookies; raise `--max-http-header-size` only if needed."
+      },
+      "related_slugs": [
+        "browser-cookie-size-limit"
+      ],
+      "url": "https://informai.vercel.app/431-request-header-fields-too-large/",
+      "markdown_url": "https://informai.vercel.app/431-request-header-fields-too-large.md"
+    },
+    {
+      "slug": "browser-cookie-size-limit",
+      "topic": "web-platform",
+      "category": "limit",
+      "query_title": "What is the maximum cookie size in a browser?",
+      "direct_answer": "Chromium-based browsers reject a cookie whose name plus value exceeds 4096 bytes, counted in UTF-8; `document.cookie` drops it silently without an error. Each host keeps at most 180 cookies and evicts the oldest down to 150. Attribute values over 1024 bytes, such as a long `Path`, are ignored rather than rejected.",
+      "last_verified": "2026-12-05",
+      "scope": {
+        "target": "HTTP cookies set through `document.cookie`",
+        "versions": "Chromium 156 (Chrome/156.0.8078.129 engine); Firefox and Safari not measured",
+        "environment": "macOS, page served from http://localhost, measured with a binary search script"
+      },
+      "facts_table": [
+        {
+          "parameter": "Max name + value",
+          "value": "4096 bytes",
+          "notes": "4096 accepted, 4097 silently dropped. Name and value share the budget (4095-byte name + 1-byte value accepted)."
+        },
+        {
+          "parameter": "Counting unit",
+          "value": "UTF-8 bytes",
+          "notes": "Name `b` + 2047 × `é` (4095 bytes) accepted; 2048 × `é` (4097 bytes) dropped."
+        },
+        {
+          "parameter": "Cookies per host",
+          "value": "180 max, purged to 150",
+          "notes": "400 writes left 152 cookies with the oldest evicted, consistent with 180/150."
+        },
+        {
+          "parameter": "Attribute value max",
+          "value": "1024 bytes",
+          "notes": "A 1025-byte `Path` is ignored and the cookie falls back to the default path."
+        },
+        {
+          "parameter": "RFC 6265 §6.1 minimums",
+          "value": "≥ 4096 bytes per cookie, ≥ 50 per domain, ≥ 3000 total",
+          "notes": "What browsers must support at least; not a maximum."
+        },
+        {
+          "parameter": "Server header limits (defaults)",
+          "value": "nginx 8 KB per header line; Apache 8190 bytes",
+          "notes": "nginx `large_client_header_buffers 4 8k`, Apache `LimitRequestFieldSize`. Many cookies together can exceed these: nginx returns 400."
+        }
+      ],
+      "works_when": [
+        "Each cookie's name + value stays within 4096 UTF-8 bytes and the host holds 180 cookies or fewer.",
+        "The combined `Cookie` request header stays under the server's header-line limit."
+      ],
+      "fails_when": [
+        "A write exceeds 4096 bytes: no exception is thrown, the cookie is not stored.",
+        "More than 180 cookies on one host: the oldest are evicted without notice.",
+        "Firefox and Safari values were not measured on this page and may differ.",
+        "Only `document.cookie` was tested; `Set-Cookie` response headers were not measured here."
+      ],
+      "steps_or_fix": [
+        "Measure each cookie: `new TextEncoder().encode(name + value).length` must be ≤ 4096.",
+        "After writing, read `document.cookie` back to confirm the cookie was stored.",
+        "Keep the total `Cookie` header under the server limit (8 KB on default nginx).",
+        "Move large state to a server-side session or `localStorage` and keep only an identifier in the cookie."
+      ],
+      "minimal_example": "const v = 'x'.repeat(4095);\ndocument.cookie = 'a=' + v + '; path=/';        // 1 + 4095 = 4096 bytes: stored\nconsole.log(document.cookie.includes('a=' + v)); // true\ndocument.cookie = 'a=' + v + 'x; path=/';       // 4097 bytes: silently ignored",
+      "sources": [
+        {
+          "title": "RFC 6265 §6.1: Limits",
+          "url": "https://www.rfc-editor.org/rfc/rfc6265#section-6.1"
+        },
+        {
+          "title": "nginx: large_client_header_buffers",
+          "url": "https://nginx.org/en/docs/http/ngx_http_core_module.html#large_client_header_buffers"
+        }
+      ],
+      "sub_queries": [
+        {
+          "query": "chrome max cookies per domain",
+          "answer": "180 per host. Chromium evicts the oldest cookies down to 150 (400 writes left 152)."
+        },
+        {
+          "query": "cookie size limit bytes or characters",
+          "answer": "UTF-8 bytes: 2,047 two-byte characters plus a 1-byte name were accepted, 2,048 were dropped."
+        },
+        {
+          "query": "document.cookie too large no error",
+          "answer": "Oversized cookies are dropped silently. Read `document.cookie` back to confirm the write."
+        }
+      ],
+      "avoid": [
+        {
+          "approach": "Storing JSON state or large JWTs in cookies",
+          "symptom": "Silent drop above 4096 bytes; 400 or 431 from servers",
+          "alternative": "A session ID cookie plus server-side state."
+        },
+        {
+          "approach": "Splitting one large value across many cookies",
+          "symptom": "Hits the 180-per-host eviction and server header limits",
+          "alternative": "Server-side session or `localStorage`."
+        }
+      ],
+      "related_slugs": [
+        "431-request-header-fields-too-large"
+      ],
+      "url": "https://informai.vercel.app/browser-cookie-size-limit/",
+      "markdown_url": "https://informai.vercel.app/browser-cookie-size-limit.md"
+    },
+    {
+      "slug": "browser-max-connections-per-host-http1",
+      "topic": "web-platform",
+      "category": "limit",
+      "query_title": "How many concurrent HTTP/1.1 connections per host does a browser allow?",
+      "direct_answer": "Chromium opens at most 6 concurrent HTTP/1.1 connections per host; further requests wait in a queue until one finishes. In a measured test, 14 parallel `fetch()` calls to a 1.5-second endpoint completed in three waves of 6, 6 and 2. HTTP/2 and HTTP/3 multiplex many requests over one connection, so the limit does not apply there.",
+      "last_verified": "2026-12-05",
+      "scope": {
+        "target": "Browser requests (`fetch`, XHR, images, scripts) to one origin over HTTP/1.1",
+        "versions": "Chromium 156 measured; Firefox and Safari not measured",
+        "environment": "macOS, page on http://localhost:4321 fetching http://localhost:4400 (plain HTTP/1.1 Node.js server)"
+      },
+      "facts_table": [
+        {
+          "parameter": "Max concurrent connections per host (HTTP/1.1)",
+          "value": "6",
+          "notes": "Server observed peak concurrency 6."
+        },
+        {
+          "parameter": "14 requests × 1.5 s",
+          "value": "Finished at ~1.5 s (6), ~3.0 s (6), ~4.5 s (2)",
+          "notes": "Queued requests start only when a slot frees."
+        },
+        {
+          "parameter": "HTTP/2, HTTP/3",
+          "value": "One multiplexed connection",
+          "notes": "Not measured here; the 6-connection queue does not apply."
+        },
+        {
+          "parameter": "Pending long-poll / SSE requests",
+          "value": "Each holds a slot",
+          "notes": "Follows from the per-host limit; not measured here."
+        },
+        {
+          "parameter": "Grouping key",
+          "value": "Scheme + host + port",
+          "notes": "Per Chromium socket-pool design; only separate ports were exercised here (localhost:4321 page, localhost:4400 server)."
+        }
+      ],
+      "works_when": [
+        "The server speaks HTTP/1.1 (plain `http://`, many local dev servers, some proxies).",
+        "Requests are long enough to overlap, e.g. slow APIs, large downloads, streaming."
+      ],
+      "fails_when": [
+        "The site uses HTTP/2 or HTTP/3 (most HTTPS CDNs): requests share one connection and are not queued by this limit.",
+        "Firefox and Safari were not measured here.",
+        "Other per-browser limits (total sockets across all hosts) were not tested."
+      ],
+      "steps_or_fix": [
+        "Check the protocol: DevTools → Network → enable the \"Protocol\" column (`http/1.1` vs `h2`).",
+        "Serve over HTTPS with HTTP/2 enabled to remove the per-host queue.",
+        "Avoid more than 6 long-lived connections (SSE, long polling) per host on HTTP/1.1; share one stream.",
+        "Batch small requests or bundle assets when HTTP/2 is unavailable."
+      ],
+      "minimal_example": "// 14 parallel requests to an HTTP/1.1 endpoint that waits 1.5 s\nconst t0 = performance.now();\nconst done = await Promise.all(Array.from({ length: 14 }, (_, i) =>\n  fetch(`http://localhost:4400/slow?i=${i}`).then(() => Math.round(performance.now() - t0))));\nconsole.log(done.sort((a, b) => a - b));\n// [1506 ×6, 3010 ×6, 4513 ×2]",
+      "sources": [
+        {
+          "title": "RFC 9112 §9.4: HTTP/1.1 concurrency",
+          "url": "https://www.rfc-editor.org/rfc/rfc9112#section-9.4"
+        }
+      ],
+      "sub_queries": [
+        {
+          "query": "chrome max connections per host",
+          "answer": "6 for HTTP/1.1; the 7th request waits until one finishes (measured on Chromium 156)."
+        },
+        {
+          "query": "http2 connection limit per host",
+          "answer": "HTTP/2 multiplexes requests over one connection, so the 6-connection queue does not apply (not measured here)."
+        },
+        {
+          "query": "eventsource connection limit http1",
+          "answer": "Each open EventSource stream holds one of the 6 HTTP/1.1 slots for its host."
+        }
+      ],
+      "avoid": [
+        {
+          "approach": "Opening one EventSource per UI component over HTTP/1.1",
+          "symptom": "Other requests to the host stall once 6 streams are open",
+          "alternative": "One shared stream, or serve over HTTP/2."
+        },
+        {
+          "approach": "Domain sharding (assets split across subdomains) on HTTP/2",
+          "symptom": "Extra DNS lookups and TLS handshakes with no gain",
+          "alternative": "Serve assets from one origin over HTTP/2."
+        }
+      ],
+      "related_slugs": [],
+      "url": "https://informai.vercel.app/browser-max-connections-per-host-http1/",
+      "markdown_url": "https://informai.vercel.app/browser-max-connections-per-host-http1.md"
+    },
+    {
+      "slug": "settimeout-maximum-delay",
+      "topic": "web-platform",
+      "category": "limit",
+      "query_title": "What is the maximum delay for setTimeout in JavaScript?",
+      "direct_answer": "The maximum `setTimeout` delay is 2,147,483,647 ms (2^31−1, about 24.8 days). Larger values overflow: Chromium wraps them to a signed 32-bit integer, so 2^31 fires immediately, while Node.js replaces any overflowing delay with 1 ms and prints a TimeoutOverflowWarning. Chain shorter timeouts for longer waits.",
+      "last_verified": "2026-12-05",
+      "scope": {
+        "target": "`setTimeout` / `setInterval` delay argument",
+        "versions": "Chromium 156 and Node.js 26.14.0 measured; Firefox and Safari not measured",
+        "environment": "macOS (Darwin 25); delays observed with performance.now() / Date.now()"
+      },
+      "facts_table": [
+        {
+          "parameter": "Maximum delay",
+          "value": "2,147,483,647 ms",
+          "notes": "≈ 24 days 20 h 31 min. Verified: not fired during a 300 ms observation window in either runtime."
+        },
+        {
+          "parameter": "2^31 ms in Chromium",
+          "value": "Fires after ~0 ms",
+          "notes": "Converted to signed 32-bit: becomes negative, then clamped to 0."
+        },
+        {
+          "parameter": "2^32 + 5 ms in Chromium",
+          "value": "Fires after ~5 ms",
+          "notes": "Wraps modulo 2^32 (measured 6 ms)."
+        },
+        {
+          "parameter": "Overflow in Node.js",
+          "value": "Set to 1 ms",
+          "notes": "TimeoutOverflowWarning: \"does not fit into a 32-bit signed integer\". 2^32+5 also becomes 1 ms."
+        },
+        {
+          "parameter": "Negative delay",
+          "value": "0 ms (Chromium), 1 ms (Node.js)",
+          "notes": "Node.js 26.14.0 prints TimeoutNegativeWarning."
+        },
+        {
+          "parameter": "`Infinity` / `NaN`",
+          "value": "Fires immediately",
+          "notes": "Node.js warns for `Infinity` and uses 1 ms."
+        }
+      ],
+      "works_when": [
+        "The delay is between 0 and 2,147,483,647 ms.",
+        "Long waits are split into chained timeouts that each stay below the maximum."
+      ],
+      "fails_when": [
+        "A computed delay (e.g. `targetDate - Date.now()` for a date 30 days away) exceeds 2^31−1: the callback fires immediately.",
+        "Background tabs, sleeping computers and timer throttling delay callbacks beyond the requested time; the maximum guarantees nothing about precision.",
+        "Firefox and Safari were not measured here."
+      ],
+      "steps_or_fix": [
+        "Clamp delays: `Math.min(delay, 2 ** 31 - 1)`.",
+        "For longer waits, re-schedule until the target time is reached (example below).",
+        "For jobs days or weeks away, use a server-side scheduler or cron instead of an in-process timer.",
+        "In Node.js, watch for TimeoutOverflowWarning in logs."
+      ],
+      "minimal_example": "const MAX = 2 ** 31 - 1;\nfunction setLongTimeout(fn, ms) {\n  const end = Date.now() + ms;\n  (function tick() {\n    const left = end - Date.now();\n    if (left <= 0) return fn();\n    setTimeout(tick, Math.min(left, MAX));\n  })();\n}",
+      "sources": [
+        {
+          "title": "HTML Standard: timer initialization steps",
+          "url": "https://html.spec.whatwg.org/multipage/timers-and-user-prompts.html#timers"
+        },
+        {
+          "title": "Node.js docs: setTimeout",
+          "url": "https://nodejs.org/api/timers.html#settimeoutcallback-delay-args"
+        }
+      ],
+      "sub_queries": [
+        {
+          "query": "setTimeout 2147483647",
+          "answer": "The largest delay that works: 2^31−1 ms, about 24.8 days."
+        },
+        {
+          "query": "TimeoutOverflowWarning node",
+          "answer": "Node.js prints it when the delay does not fit a signed 32-bit integer, then runs the callback after 1 ms."
+        },
+        {
+          "query": "setTimeout negative delay",
+          "answer": "Runs as soon as possible: 0 ms in Chromium, 1 ms in Node.js with a TimeoutNegativeWarning on 26.14.0."
+        }
+      ],
+      "avoid": [
+        {
+          "approach": "`setTimeout(fn, targetDate - Date.now())` for a date weeks away",
+          "symptom": "Fires immediately once the delay exceeds 2^31−1",
+          "alternative": "Chained timeouts (see example) or a server-side scheduler."
+        },
+        {
+          "approach": "Relying on timer precision for long waits",
+          "symptom": "Throttled in background tabs and paused while the computer sleeps",
+          "alternative": "Compare against `Date.now()` when the timer fires."
+        }
+      ],
+      "related_slugs": [],
+      "url": "https://informai.vercel.app/settimeout-maximum-delay/",
+      "markdown_url": "https://informai.vercel.app/settimeout-maximum-delay.md"
+    }
+  ]
+}

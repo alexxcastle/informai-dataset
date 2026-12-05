@@ -1,0 +1,280 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://informai.vercel.app/schema.json",
+  "title": "InformAI record",
+  "description": "One record = one atomic question = one page. Content rules (max 60-word answer, banned filler, near-duplicate detection) are enforced by scripts/validate.mjs in the site repository.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "slug",
+    "topic",
+    "category",
+    "query_title",
+    "direct_answer",
+    "last_verified",
+    "scope",
+    "facts_table",
+    "sub_queries",
+    "works_when",
+    "fails_when",
+    "avoid",
+    "steps_or_fix",
+    "related_slugs"
+  ],
+  "properties": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 80
+    },
+    "topic": {
+      "enum": [
+        "git",
+        "nodejs",
+        "llm-api",
+        "web-platform"
+      ]
+    },
+    "category": {
+      "enum": [
+        "error",
+        "limit",
+        "comparison",
+        "procedure",
+        "changelog"
+      ]
+    },
+    "query_title": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 110
+    },
+    "direct_answer": {
+      "type": "string",
+      "minLength": 1,
+      "description": "2-4 sentences, max 60 words"
+    },
+    "last_verified": {
+      "type": "string",
+      "format": "date"
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "target",
+        "versions",
+        "environment"
+      ],
+      "properties": {
+        "target": {
+          "type": "string",
+          "minLength": 1
+        },
+        "versions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "environment": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "facts_table": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "parameter",
+          "value",
+          "notes"
+        ],
+        "properties": {
+          "parameter": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value": {
+            "type": "string",
+            "minLength": 1
+          },
+          "notes": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "sub_queries": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "query",
+          "answer"
+        ],
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1
+          },
+          "answer": {
+            "type": "string",
+            "minLength": 1,
+            "description": "max 40 words, max 2 sentences"
+          }
+        }
+      }
+    },
+    "works_when": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "fails_when": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "avoid": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "approach",
+          "symptom",
+          "alternative"
+        ],
+        "properties": {
+          "approach": {
+            "type": "string",
+            "minLength": 1
+          },
+          "symptom": {
+            "type": "string",
+            "minLength": 1
+          },
+          "alternative": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "steps_or_fix": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "matrix": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cause",
+        "fix"
+      ],
+      "properties": {
+        "cause": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fix": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "description": "Required when category = error"
+    },
+    "changes": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "area",
+          "before",
+          "after",
+          "breaks",
+          "fix"
+        ],
+        "properties": {
+          "area": {
+            "type": "string",
+            "minLength": 1
+          },
+          "before": {
+            "type": "string",
+            "minLength": 1
+          },
+          "after": {
+            "type": "string",
+            "minLength": 1
+          },
+          "breaks": {
+            "type": "string",
+            "minLength": 1
+          },
+          "fix": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "description": "Required when category = changelog"
+    },
+    "minimal_example": {
+      "type": "string"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "url"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://"
+          }
+        }
+      }
+    },
+    "related_slugs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "url": {
+      "type": "string"
+    },
+    "markdown_url": {
+      "type": "string"
+    }
+  }
+}
